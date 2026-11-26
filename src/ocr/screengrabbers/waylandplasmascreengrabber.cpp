@@ -115,6 +115,16 @@ void WaylandPlasmaScreenGrabber::grab()
 
         const QVariantMap result = reply.value();
         auto format = result["format"].value<QImage::Format>();
+        // "native-resolution" request returns raw pixel data, but
+        // QScreen::geometry() returns logical size (as in LowDPI),
+        // which is incompatible with screen scaling (HiDPI).
+        const quint32 width = result.value("width").toUInt();
+        const quint32 height = result.value("height").toUInt();
+        const quint32 stride = result.value("stride").toUInt();
+        const qreal scale = result.contains("scale") ? result["scale"].toDouble() : 0.0;
+
+        qDebug() << "WaylandPlasmaScreenGrabber: format:" << format << "width:" << width
+                 << "height:" << height << "stride:" << stride << "scale:" << scale;
 
         // Store screen info for version 4+ which provides screen name in result
         if (m_version >= 4 && result.contains("screen")) {
@@ -130,8 +140,8 @@ void WaylandPlasmaScreenGrabber::grab()
             }
         }
 
-        m_readImageFuture = QtConcurrent::run([this, socketDescriptor, format] {
-            readPixmapFromSocket(socketDescriptor, format);
+        m_readImageFuture = QtConcurrent::run([this, socketDescriptor, format, width, height, stride, scale] {
+            readPixmapFromSocket(socketDescriptor, format, width, height, stride, scale);
             close(socketDescriptor);
         });
     });
@@ -145,7 +155,30 @@ void WaylandPlasmaScreenGrabber::cancel()
     m_readImageFuture.cancel();
 }
 
-void WaylandPlasmaScreenGrabber::readPixmapFromSocket(int socketDescriptor, QImage::Format format)
+QImage WaylandPlasmaScreenGrabber::buildImageFromRawData(const QByteArray &data, quint32 width, quint32 height, quint32 stride, QImage::Format format)
+{
+    if (width == 0 || height == 0)
+        return {};
+
+    const quint32 bytesPerLine = stride != 0 ? stride : width * 4;
+    const qint64 expectedSize = static_cast<qint64>(bytesPerLine) * static_cast<qint64>(height);
+
+    qDebug() << "WaylandPlasmaScreenGrabber: received" << data.size() << "bytes, expected" << expectedSize;
+
+    if (data.size() < expectedSize) {
+        qWarning() << "WaylandPlasmaScreenGrabber: Received less data than expected, screenshot would be garbled.";
+        return {};
+    }
+
+    const QImage view(reinterpret_cast<const uchar *>(data.constData()),
+                      static_cast<int>(width),
+                      static_cast<int>(height),
+                      static_cast<int>(bytesPerLine),
+                      format);
+    return view.copy();
+}
+
+void WaylandPlasmaScreenGrabber::readPixmapFromSocket(int socketDescriptor, QImage::Format format, quint32 width, quint32 height, quint32 stride, qreal scale)
 {
     QByteArray data;
     fd_set readset;
@@ -177,23 +210,15 @@ void WaylandPlasmaScreenGrabber::readPixmapFromSocket(int socketDescriptor, QIma
             return;
         }
         if (bytesRead == 0) {
-            QDataStream lDataStream(data);
+            QImage rawImage = buildImageFromRawData(data, width, height, stride, format);
+            if (rawImage.isNull()) {
+                QMetaObject::invokeMethod(this, "showError", Q_ARG(QString, tr("Received invalid or incomplete screenshot data.")));
+                return;
+            }
 
             if (m_version >= 3 && (m_screen == nullptr)) {
-                // For version 3+ CaptureWorkspace, we need to detect the screen from the full workspace image
-                // We need to determine the workspace dimensions from all screens
-                QRect workspaceRect;
-                const auto screens = QGuiApplication::screens();
-                for (auto *screen : screens) {
-                    workspaceRect = workspaceRect.united(screen->geometry());
-                }
-
-                // Create the workspace image with the combined dimensions
-                QImage workspaceImage{workspaceRect.size(), format};
-                lDataStream.readRawData(reinterpret_cast<char *>(workspaceImage.bits()), workspaceImage.sizeInBytes());
-
-                // Detect which screen the cursor is on and extract that portion
-                detectScreenFromWorkspace(workspaceImage, QCursor::pos());
+                // For version 3+ CaptureWorkspace, detect the screen from the full workspace image
+                detectScreenFromWorkspace(rawImage, QCursor::pos());
                 return;
             }
 
@@ -203,11 +228,13 @@ void WaylandPlasmaScreenGrabber::readPixmapFromSocket(int socketDescriptor, QIma
                 m_screen = QGuiApplication::primaryScreen();
             }
 
-            auto geo = m_screen->geometry();
-            auto resultImage = QImage{geo.width(), geo.height(), format};
-            lDataStream.readRawData(reinterpret_cast<char *>(resultImage.bits()), resultImage.sizeInBytes());
+            rawImage.setDevicePixelRatio(scale > 0.0 ? scale : m_screen->devicePixelRatio());
+
+            qDebug() << "WaylandPlasmaScreenGrabber: final image size:" << rawImage.size()
+                     << "dpr:" << rawImage.devicePixelRatio() << "screen:" << m_screen->name();
+
             const QMetaMethod grabbed = QMetaMethod::fromSignal(&WaylandPlasmaScreenGrabber::grabbed);
-            grabbed.invoke(this, ScreenImagesMap{{m_screen, resultImage}});
+            grabbed.invoke(this, ScreenImagesMap{{m_screen, rawImage}});
             m_screen = nullptr;
             return;
         }
@@ -276,19 +303,31 @@ void WaylandPlasmaScreenGrabber::detectScreenFromWorkspace(const QImage &workspa
         return;
     }
 
-    // Calculate workspace offset (in case screens have negative coordinates)
+    // Workspace rect in logical coordinates (screens may have negative offsets)
     QRect workspaceRect;
     for (auto *screen : screens) {
         workspaceRect = workspaceRect.united(screen->geometry());
     }
 
-    // Calculate the area of the workspace image that corresponds to this screen
-    const QRect screenGeometry = targetScreen->geometry();
-    const QRect extractRect = screenGeometry.translated(-workspaceRect.topLeft());
+    // workspaceImage is native-resolution while workspaceRect is logical.
+    // Derive the scale factor rather than assuming it matches devicePixelRatio() exactly.
+    const qreal scaleX = workspaceRect.width() > 0
+        ? static_cast<qreal>(workspaceImage.width()) / workspaceRect.width()
+        : 1.0;
+    const qreal scaleY = workspaceRect.height() > 0
+        ? static_cast<qreal>(workspaceImage.height()) / workspaceRect.height()
+        : 1.0;
 
-    qDebug() << "WaylandPlasmaScreenGrabber: Target screen geometry:" << screenGeometry;
-    qDebug() << "WaylandPlasmaScreenGrabber: Workspace rect:" << workspaceRect;
-    qDebug() << "WaylandPlasmaScreenGrabber: Extract rect:" << extractRect;
+    const QRect screenGeometry = targetScreen->geometry();
+    const QRectF logicalExtractRect = screenGeometry.translated(-workspaceRect.topLeft());
+    const QRect extractRect(
+        qRound(logicalExtractRect.x() * scaleX),
+        qRound(logicalExtractRect.y() * scaleY),
+        qRound(logicalExtractRect.width() * scaleX),
+        qRound(logicalExtractRect.height() * scaleY));
+
+    qDebug() << "WaylandPlasmaScreenGrabber: workspace" << workspaceImage.size() << "scale" << scaleX << "x" << scaleY
+             << "extractRect" << extractRect;
 
     // Extract the screen portion from the workspace image
     QImage screenImage = workspaceImage.copy(extractRect);
@@ -297,6 +336,8 @@ void WaylandPlasmaScreenGrabber::detectScreenFromWorkspace(const QImage &workspa
         QMetaObject::invokeMethod(this, "showError", Q_ARG(QString, tr("Failed to extract screen area from workspace")));
         return;
     }
+
+    screenImage.setDevicePixelRatio(targetScreen->devicePixelRatio());
 
     m_screen = targetScreen;
     const QMetaMethod grabbed = QMetaMethod::fromSignal(&WaylandPlasmaScreenGrabber::grabbed);
@@ -358,12 +399,30 @@ void WaylandPlasmaScreenGrabber::fallbackToCaptureInteractive()
 
         const QVariantMap result = reply.value();
         auto format = result["format"].value<QImage::Format>();
+        const quint32 width = result.value("width").toUInt();
+        const quint32 height = result.value("height").toUInt();
+        const quint32 stride = result.value("stride").toUInt();
+        const qreal scale = result.contains("scale") ? result["scale"].toDouble() : 0.0;
 
-        // For interactive capture, we might not know the exact screen, so use primary
-        m_screen = QGuiApplication::primaryScreen();
+        // Prefer the screen reported in the result; fall back to the screen under the
+        // cursor, then the primary screen.
+        if (result.contains("screen")) {
+            const QString screenName = result["screen"].toString();
+            const auto screens = QGuiApplication::screens();
+            for (auto *screen : screens) {
+                if (screen->name() == screenName) {
+                    m_screen = screen;
+                    break;
+                }
+            }
+        }
+        if (m_screen == nullptr)
+            m_screen = QGuiApplication::screenAt(QCursor::pos());
+        if (m_screen == nullptr)
+            m_screen = QGuiApplication::primaryScreen();
 
-        m_readImageFuture = QtConcurrent::run([this, socketDescriptor, format] {
-            readPixmapFromSocket(socketDescriptor, format);
+        m_readImageFuture = QtConcurrent::run([this, socketDescriptor, format, width, height, stride, scale] {
+            readPixmapFromSocket(socketDescriptor, format, width, height, stride, scale);
             close(socketDescriptor);
         });
     });
