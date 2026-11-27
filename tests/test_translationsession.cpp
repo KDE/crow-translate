@@ -29,6 +29,7 @@
 #include <QSettings>
 #include <QSignalSpy>
 #include <QTemporaryDir>
+#include <QTemporaryFile>
 #include <QTest>
 
 // The smallest AOcrProvider that can report a recognition. The session only
@@ -944,6 +945,27 @@ private slots:
         session.disarmOcrTranslation();
         session.requestTranslation(QStringLiteral("hello"), english(), english());
         QCOMPARE(session.translator(), nullptr);
+    }
+
+    // A PNG chunk length is an unsigned 32-bit field. A truncated file can
+    // advertise a size that overflows an int once the chunk overhead is
+    // included; the repair pass must reject it without advancing its cursor
+    // outside the byte array.
+    void testMalformedPngWithOversizedChunkIsRejected()
+    {
+        QTemporaryFile file;
+        QVERIFY(file.open());
+
+        QByteArray png("\x89PNG\r\n\x1a\n", 8);
+        png.append("\x7f\xff\xff\xff", 4);
+        png.append("pRiv", 4);
+        png.append("data", 4);
+        QCOMPARE(file.write(png), static_cast<qint64>(png.size()));
+        file.close();
+
+        QImage image;
+        QVERIFY(!TranslationSession::loadImage(file.fileName(), image));
+        QVERIFY(image.isNull());
     }
 };
 

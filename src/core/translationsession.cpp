@@ -356,8 +356,9 @@ namespace
 // everything non-standard removed rather than reported as a broken file.
 QByteArray stripNonStandardPngChunks(const QByteArray &data)
 {
-    constexpr int SIG_LEN = 8;
-    if (data.size() < SIG_LEN + 12 || data.left(SIG_LEN) != QByteArray("\x89PNG\r\n\x1a\n", SIG_LEN)) {
+    constexpr qsizetype SIG_LEN = 8;
+    constexpr qsizetype CHUNK_OVERHEAD = 12;
+    if (data.size() < SIG_LEN + CHUNK_OVERHEAD || data.left(SIG_LEN) != QByteArray("\x89PNG\r\n\x1a\n", SIG_LEN)) {
         return data;
     }
 
@@ -374,15 +375,18 @@ QByteArray stripNonStandardPngChunks(const QByteArray &data)
         QByteArrayLiteral("oFFs"), QByteArrayLiteral("pCAL"), QByteArrayLiteral("sCAL"),
         QByteArrayLiteral("gIFg"), QByteArrayLiteral("gIFx")};
 
-    int pos = SIG_LEN;
-    while (pos + 12 <= data.size()) {
+    qsizetype pos = SIG_LEN;
+    while (pos + CHUNK_OVERHEAD <= data.size()) {
         const quint32 length = qFromBigEndian<quint32>(reinterpret_cast<const uchar *>(data.constData() + pos));
         const QByteArray type = data.mid(pos + 4, 4);
-        const int chunkTotal = 12 + static_cast<int>(length);
-
-        if (pos + chunkTotal > data.size()) {
+        // Check the on-disk uint32 length before forming the total. A large
+        // length used to overflow that total, so pos could become negative
+        // and the next iteration read before data.constData().
+        const qsizetype remaining = data.size() - pos;
+        if (length > static_cast<quint64>(remaining - CHUNK_OVERHEAD)) {
             return data;
         }
+        const qsizetype chunkTotal = CHUNK_OVERHEAD + static_cast<qsizetype>(length);
 
         if (standardChunks.contains(type)) {
             out.append(data.mid(pos, chunkTotal));
