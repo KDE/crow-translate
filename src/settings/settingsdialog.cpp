@@ -1112,6 +1112,10 @@ void SettingsDialog::resetCurrentShortcut()
 void SettingsDialog::resetAllShortcuts()
 {
     ui->shortcutsTreeView->model()->resetAllShortcuts();
+    if (ShortcutItem *item = ui->shortcutsTreeView->currentItem()) {
+        loadShortcut(item);
+        updateAcceptButton();
+    }
 }
 
 void SettingsDialog::restoreDefaults()

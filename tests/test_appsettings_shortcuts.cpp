@@ -9,9 +9,11 @@
 
 #include "testisolation.h"
 #include "settings/appsettings.h"
+#include "settings/shortcutsmodel/shortcutsmodel.h"
 
 #include <QCoreApplication>
 #include <QKeySequence>
+#include <QSignalSpy>
 #include <QTest>
 
 class AppSettingsShortcutsTest : public QObject
@@ -59,6 +61,24 @@ private slots:
                     QVERIFY2(keys.at(i) != keys.at(j), qPrintable(keys.at(i).toString() + QStringLiteral(" twice")));
             }
         }
+    }
+
+    void testResetAllShortcutsNotifiesViews()
+    {
+        AppSettings settings;
+        settings.setTranslateShortcut(QKeySequence(QStringLiteral("Ctrl+Shift+Return")));
+
+        ShortcutsModel model;
+        model.loadShortcuts(settings);
+        const QModelIndex mainWindowIndex = model.index(1, 0);
+        const QModelIndex translateShortcutIndex = model.index(0, 1, mainWindowIndex);
+        QCOMPARE(model.data(translateShortcutIndex, Qt::DisplayRole).value<QKeySequence>(), QKeySequence(QStringLiteral("Ctrl+Shift+Return")));
+
+        QSignalSpy dataChangedSpy(&model, &QAbstractItemModel::dataChanged);
+        model.resetAllShortcuts();
+
+        QCOMPARE(model.data(translateShortcutIndex, Qt::DisplayRole).value<QKeySequence>(), AppSettings::defaultTranslateShortcut());
+        QVERIFY(dataChangedSpy.count() > 0);
     }
 };
 

@@ -100,7 +100,7 @@ void ShortcutItem::resetShortcut()
 
 void ShortcutItem::resetAllShortucts()
 {
-    m_shortcut = m_defaultShortcut;
+    resetShortcut();
     for (ShortcutItem *item : std::as_const(m_childItems))
         item->resetAllShortucts();
 }
