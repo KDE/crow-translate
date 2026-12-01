@@ -4,7 +4,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2026-10-17 13:32+0200\n"
+"PO-Revision-Date: 2026-11-28 20:17+0100\n"
 "Last-Translator: Xavier Besnard <xavier.besnard@kde.org>\n"
 "Language-Team: fr\n"
 "Language: fr\n"
@@ -12,7 +12,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Lokalize 26.08.1\n"
+"X-Generator: Lokalize 26.08.3\n"
 "X-Language: fr\n"
 "X-Qt-Contexts: true\n"
 "X-Source-Language: en\n"
@@ -70,34 +70,25 @@ msgstr ""
 "configuration de l'application sera utilisée par défaut."
 
 #: src/cli.cpp:175
-#, fuzzy, qt-format
-#| msgctxt "Cli|"
-#| msgid ""
-#| "Specify translation provider ('copy', 'mozhi' or 'localai'). Provider "
-#| "from app settings will be used by default."
+#, qt-format
 msgctxt "Cli|"
 msgid ""
 "Specify translation provider (%1). Provider from app settings will be used "
 "by default."
 msgstr ""
-"Veuillez spécifier le fournisseur de traduction parmi « Copier », « Mozhi » "
-"ou « LocalAI ». Le fournisseur défini dans la configuration de l'application "
-"sera utilisée par défaut."
+"Veuillez spécifier le fournisseur de traduction (%1). Le fournisseur défini "
+"dans la configuration de l'application sera utilisé par défaut."
 
 #: src/cli.cpp:182
-#, fuzzy, qt-format
-#| msgctxt "Cli|"
-#| msgid ""
-#| "Specify TTS provider ('none', 'mozhi' or 'qt'). Provider from app "
-#| "settings will be used by default."
+#, qt-format
 msgctxt "Cli|"
 msgid ""
 "Specify TTS provider (%1). Provider from app settings will be used by "
 "default."
 msgstr ""
-"Veuillez spécifier le fournisseur de synthèse vocale parmi « Aucun », "
-"« Mozhi » et « Qt ». Le fournisseur défini dans la configuration de "
-"l'application sera utilisée par défaut."
+"Veuillez spécifier le fournisseur de synthèse vocale parmi (%1). Le "
+"fournisseur défini dans la configuration de l'application sera utilisé par "
+"défaut."
 
 #: src/cli.cpp:185
 msgctxt "Cli|"
@@ -246,12 +237,9 @@ msgid "Error: Unable to initialize Tesseract with %1"
 msgstr "Erreur : impossible d'initialiser Tesseract avec %1"
 
 #: src/cli.cpp:485
-#, fuzzy
-#| msgctxt "Cli|"
-#| msgid "Error: text-to-speech is unavailable: %1"
 msgctxt "Cli|"
 msgid "Error: No OCR engine is available"
-msgstr "Erreur : la synthèse vocale est indisponible : %1"
+msgstr "Erreur : aucun moteur OCR disponible"
 
 #: src/cli.cpp:493
 msgctxt "Cli|"
@@ -353,7 +341,7 @@ msgstr "Copier"
 #: src/core/pluginmanager.cpp:206
 msgctxt "PluginManager|"
 msgid "Hands the text back unchanged. Always available."
-msgstr ""
+msgstr "Maintient le texte inchangé. Toujours disponible."
 
 #: src/core/pluginmanager.cpp:212
 msgctxt "SettingsDialog|"
@@ -363,15 +351,12 @@ msgstr "Aucun"
 #: src/core/pluginmanager.cpp:213
 msgctxt "PluginManager|"
 msgid "Says nothing. Always available."
-msgstr ""
+msgstr "Ne dit rien. Toujours disponible."
 
 #: src/core/pluginmanager.cpp:456
-#, fuzzy
-#| msgctxt "SettingsDialog|"
-#| msgid "Update available!"
 msgctxt "PluginManager|"
 msgid "Backend unavailable"
-msgstr "Mise à jour disponible !"
+msgstr "Moteur indisponible"
 
 #: src/core/pluginmanager.cpp:457
 #, qt-format
@@ -379,35 +364,33 @@ msgctxt "PluginManager|"
 msgid ""
 "The backend \"%1\" could not be used (%2). Falling back to the built-in one."
 msgstr ""
+"Le moteur « %1 » n'a pas pu être utilisé (%2). Retour au moteur intégré"
 
 #: src/core/pluginmanager.cpp:468 src/core/pluginmanager.cpp:495
 msgctxt "PluginManager|"
 msgid "not installed"
-msgstr ""
+msgstr "non installé"
 
 #: src/core/pluginmanager.cpp:476 src/core/pluginmanager.cpp:503
 msgctxt "PluginManager|"
 msgid "built nothing"
-msgstr ""
+msgstr "aucune compilation"
 
 #: src/core/pluginmanager.cpp:484 src/core/pluginmanager.cpp:508
 #: src/core/pluginmanager.cpp:531
 msgctxt "PluginManager|"
 msgid "crashed while starting"
-msgstr ""
+msgstr "s'est écrasé lors du démarrage"
 
 #: src/core/translationsession.cpp:447
-#, fuzzy
-#| msgctxt "SettingsDialog|"
-#| msgid "No updates available."
 msgctxt "TranslationSession|"
 msgid "No OCR engine available"
-msgstr "Aucune mise à jour disponible."
+msgstr "Aucun moteur OCR disponible"
 
 #: src/core/translationsession.cpp:448
 msgctxt "TranslationSession|"
 msgid "No text recognition plugin is installed."
-msgstr ""
+msgstr "Aucun module externe de reconnaissance de texte n'est installé."
 
 #: src/core/translationsession.cpp:460
 msgctxt "TesseractOcr|"
@@ -2229,9 +2212,6 @@ msgid "%1 is not a valid Tesseract parameter name."
 msgstr "%1 est un nom de paramètre de Tesseract non valable."
 
 #: src/plugins/ocr/tesseract/tesseractplugin.cpp:23
-#, fuzzy
-#| msgctxt "SettingsDialog|"
-#| msgid "Languages"
 msgctxt "TesseractOcrPlugin|"
 msgid "Languages"
 msgstr "Langues"
@@ -2239,12 +2219,9 @@ msgstr "Langues"
 #: src/plugins/ocr/tesseract/tesseractplugin.cpp:28
 msgctxt "TesseractOcrPlugin|"
 msgid "Language data directory"
-msgstr ""
+msgstr "Dossier de données linguistiques"
 
 #: src/plugins/ocr/tesseract/tesseractplugin.cpp:33
-#, fuzzy
-#| msgctxt "SettingsDialog|"
-#| msgid "Convert line breaks"
 msgctxt "TesseractOcrPlugin|"
 msgid "Convert line breaks"
 msgstr "Convertir les retours à la ligne"
@@ -2332,43 +2309,34 @@ msgid "Translation aborted by user"
 msgstr "Traduction abandonnée par l'utilisateur"
 
 #: src/plugins/translation/mozhi/mozhiplugin.cpp:30
-#, fuzzy
-#| msgctxt "SettingsDialog|"
-#| msgid "Instance URL:"
 msgctxt "MozhiTranslationPlugin|"
 msgid "Instance URL"
-msgstr "URL de l'instance :"
+msgstr "URL de l'instance"
 
 #: src/plugins/translation/mozhi/mozhiplugin.cpp:31
 msgctxt "MozhiTranslationPlugin|"
 msgid "The Mozhi instance to send translations through."
-msgstr ""
+msgstr "L'instance Mozhi pour envoyer des traductions."
 
 #: src/plugins/translation/mozhi/mozhiplugin.cpp:40
 msgctxt "MozhiTranslationPlugin|"
 msgid "Engine"
-msgstr ""
+msgstr "Moteur"
 
 #: src/plugins/translation/mozhi/mozhiplugin.cpp:41
 msgctxt "MozhiTranslationPlugin|"
 msgid "Which upstream translator the instance should use."
-msgstr ""
+msgstr "Quel traducteur sous-jacent 'instance devrait utiliser."
 
 #: src/plugins/translation/mozhi/mozhiplugin.cpp:46
-#, fuzzy
-#| msgctxt "SettingsDialog|"
-#| msgid "Use direct LibreTranslate API"
 msgctxt "MozhiTranslationPlugin|"
 msgid "LibreTranslate API key"
-msgstr "Utiliser l'API directe de LibreTranslate"
+msgstr "Clé API de LibreTranslate"
 
 #: src/plugins/translation/mozhi/mozhiplugin.cpp:51
-#, fuzzy
-#| msgctxt "SettingsDialog|"
-#| msgid "Mozhi / LibreTranslate"
 msgctxt "MozhiTranslationPlugin|"
 msgid "Contact LibreTranslate directly"
-msgstr "Mozhi / LibreTranslate"
+msgstr "Contactez LibreTranslate directement"
 
 #: src/plugins/translation/mozhi/mozhitranslationprovider.cpp:79
 msgctxt "MozhiTranslationProvider|"
@@ -2418,17 +2386,14 @@ msgid "Unknown error: %1"
 msgstr "Erreur inconnue : %1"
 
 #: src/plugins/tts/mozhi/mozhittsplugin.cpp:27
-#, fuzzy
-#| msgctxt "SettingsDialog|"
-#| msgid "Instance URL:"
 msgctxt "MozhiTtsPlugin|"
 msgid "Instance URL"
-msgstr "URL de l'instance :"
+msgstr "URL de l'instance"
 
 #: src/plugins/tts/mozhi/mozhittsplugin.cpp:32
 msgctxt "MozhiTtsPlugin|"
 msgid "Engine"
-msgstr ""
+msgstr "Moteur"
 
 #: src/plugins/tts/mozhi/mozhittsprovider.cpp:48
 msgctxt "MozhiTTSProvider|"
@@ -2466,17 +2431,15 @@ msgid "Mozhi instance error: %1 (HTTP 4XX Client Error)"
 msgstr "Erreur d'instance Mozhi : %1 (Erreur client HTTP 4XX)"
 
 #: src/plugins/tts/piper/piperttsplugin.cpp:19
-#, fuzzy
-#| msgctxt "SettingsDialog|"
-#| msgid "Piper voices path:"
 msgctxt "PiperTtsPlugin|"
 msgid "Piper voices path"
-msgstr "Emplacement des voix pour Piper :"
+msgstr "Emplacement des voix pour Piper"
 
 #: src/plugins/tts/piper/piperttsplugin.cpp:20
 msgctxt "PiperTtsPlugin|"
 msgid "Searched before the standard locations for Piper voice models."
 msgstr ""
+"Recherché avant les emplacements standards pour les modèles de voix Piper."
 
 #: src/plugins/tts/piper/piperttsprovider.cpp:139
 msgctxt "PiperTTSProvider|"
@@ -2719,12 +2682,9 @@ msgid "Unable to remove %1 from %2"
 msgstr "Impossible de retirer %1 de %2"
 
 #: src/settings/pluginoptionswidget.cpp:87
-#, fuzzy
-#| msgctxt "ModuleStatus|"
-#| msgid "Select a region"
 msgctxt "PluginOptionsWidget|"
 msgid "Select a directory"
-msgstr "Sélectionnez une région"
+msgstr "Sélectionner un dossier"
 
 #: src/settings/settingsdialog.cpp:83
 msgctxt "SettingsDialog|"
@@ -3394,20 +3354,14 @@ msgid "Detection provider:"
 msgstr "Fournisseur de détection :"
 
 #: src/settings/settingsdialog.ui:774 src/settings/settingsdialog.ui:791
-#, fuzzy
-#| msgctxt "SettingsDialog|"
-#| msgid ""
-#| "Provider and model used to detect the source language when it is set to "
-#| "Auto. If no detection model is selected, translation falls back to the "
-#| "configured primary language above."
 msgctxt "SettingsDialog|"
 msgid ""
 "Provider and model used to detect the source language when it is set to "
 "Auto. If no detection model is selected, the model that translates is asked."
 msgstr ""
-"Fournisseur et modèle utilisés pour détecter la langue source lorsqu'elle "
-"est définie sur  «Auto ». Si aucun modèle de détection n'est sélectionné, la "
-"traduction revient à la langue principale configurée ci-dessus."
+"Fournisseur et modèle utilisés pour la détection de la langue source lorsque "
+"l'option est définie sur  «Auto ». Si aucun modèle de détection n'est "
+"sélectionné, le modèle effectuant la traduction est appelé."
 
 #: src/settings/settingsdialog.ui:781
 msgctxt "SettingsDialog|"
