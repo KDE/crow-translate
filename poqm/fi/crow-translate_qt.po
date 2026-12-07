@@ -4,7 +4,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2026-10-29 11:00+0200\n"
+"PO-Revision-Date: 2026-11-05 16:54+0200\n"
 "Last-Translator: Tommi Nieminen <translator@legisign.org>\n"
 "Language-Team: Finnish <kde-i18n-doc@kde.org>\n"
 "Language: fi\n"
@@ -2148,7 +2148,7 @@ msgstr "Ilmentymävirhe: %1"
 #: src/onlinetranslator.cpp:1356
 msgctxt "OnlineTranslator|"
 msgid "Empty response"
-msgstr ""
+msgstr "Tyhjä vastaus"
 
 #: src/onlinetranslator.cpp:1367 src/onlinetranslator.cpp:1383
 msgctxt "OnlineTranslator|"
@@ -2599,7 +2599,7 @@ msgstr "%1: Windowsin puhesynteesiääniä ei ole asennettu."
 #: src/popupwindow.cpp:45
 msgctxt "PopupWindow|"
 msgid "Drag to resize"
-msgstr ""
+msgstr "Muuta kokoa vetämällä"
 
 #: src/popupwindow.ui:32 src/popupwindow.ui:35
 msgctxt "PopupWindow|"
@@ -2892,6 +2892,8 @@ msgid ""
 "Could not reach %1 at %2:\n"
 "%3"
 msgstr ""
+"Ei saatu yhteyttä kohteeseen %1 sijainnissa %2:\n"
+"%3"
 
 #: src/settings/settingsdialog.cpp:1024 src/settings/settingsdialog.ui:614
 msgctxt "SettingsDialog|"
@@ -2939,12 +2941,9 @@ msgid "Text-To-Speech"
 msgstr "Puhesynteesi"
 
 #: src/settings/settingsdialog.ui:81
-#, fuzzy
-#| msgctxt "MainWindow|"
-#| msgid "Crow Translate"
 msgctxt "SettingsDialog|"
 msgid "Mozhi / LibreTranslate"
-msgstr "Crow Translate"
+msgstr "Mozhi / LibreTranslate"
 
 #: src/settings/settingsdialog.ui:105
 msgctxt "SettingsDialog|"
@@ -3446,14 +3445,16 @@ msgid ""
 "use your own LibreTranslate server instead, enter its URL here, enable the "
 "direct LibreTranslate API and add the API key if the server requires one."
 msgstr ""
+"Mozhi on tietoturvaliittymä, joka välittää Google-, Yandex-, Bing-, DeepL-, "
+"LibreTranslate- ja muita moottoreita. Valitse moottori pääikkunassa. "
+"Käyttääksesi omaa LibreTranslate-palvelinta anna tässä sen verkko-osoite, "
+"ota käyttöön suora LibreTranslate-API ja jos palvelin vaatii sitä, lisää API-"
+"avain."
 
 #: src/settings/settingsdialog.ui:931
-#, fuzzy
-#| msgctxt "SettingsDialog|"
-#| msgid "Mozhi instance URL"
 msgctxt "SettingsDialog|"
 msgid "Instance URL:"
-msgstr "Mozhi-ilmentymän verkko-osoite"
+msgstr "Ilmentymän verkko-osoite"
 
 #: src/settings/settingsdialog.ui:944
 msgctxt "SettingsDialog|"
@@ -3461,6 +3462,8 @@ msgid ""
 "A Mozhi instance, or the URL of a LibreTranslate server when the direct "
 "LibreTranslate API is enabled"
 msgstr ""
+"Mozhi-ilmentymä tai jos suora LibreTranslate-API on käytössä, LibreTranslate-"
+"palvelimen verkko-osoite."
 
 #: src/settings/settingsdialog.ui:957
 msgctxt "SettingsDialog|"
@@ -3484,7 +3487,7 @@ msgstr ""
 #: src/settings/settingsdialog.ui:991
 msgctxt "SettingsDialog|"
 msgid "Use direct LibreTranslate API"
-msgstr ""
+msgstr "Käytä suoraa LibreTranslate-APIa"
 
 #: src/settings/settingsdialog.ui:994
 msgctxt "SettingsDialog|"
