@@ -1,10 +1,10 @@
 # SPDX-FileCopyrightText: 2024 jerry
 # SPDX-License-Identifier: GPL-3.0-or-later
-# SPDX-FileCopyrightText: 2025, 2026 Kisaragi Hiu <mail@kisaragi-hiu.com>
+# SPDX-FileCopyrightText: 2025-2026 Kisaragi Hiu <mail@kisaragi-hiu.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2026-01-05 03:46+0900\n"
+"PO-Revision-Date: 2026-12-15 22:02+0900\n"
 "Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
 "Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
 "Language: zh_TW\n"
@@ -15,20 +15,14 @@ msgstr ""
 "X-Language: zh-TW\n"
 "X-Source-Language: en\n"
 "X-Qt-Contexts: true\n"
-"X-Generator: Lokalize 26.03.70\n"
+"X-Generator: Lokalize 27.03.70\n"
 
 #: src/cli.cpp:114
-#, fuzzy
-#| msgctxt "MozhiTranslationProvider|"
-#| msgid "translation options:"
 msgctxt "Cli|"
 msgid "translation options:"
 msgstr "翻譯選項："
 
 #: src/cli.cpp:123
-#, fuzzy
-#| msgctxt "MozhiTranslationProvider|"
-#| msgid "examples:"
 msgctxt "Cli|"
 msgid "examples:"
 msgstr "範例："
@@ -53,18 +47,14 @@ msgid ""
 msgstr "指定翻譯語言，以 '+' 分隔（不指定時預設會使用系統語言）。"
 
 #: src/cli.cpp:167
-#, fuzzy
-#| msgctxt "Cli|"
-#| msgid ""
-#| "Specify the translator engine ('google', 'yandex', 'bing', "
-#| "'libretranslate' or 'lingva'), Google is used by default."
 msgctxt "Cli|"
 msgid ""
 "Specify the translator engine ('google', 'yandex', 'bing', 'deepl', "
 "'libretranslate', 'mymemory' or 'reverso'), Google is used by default."
 msgstr ""
-"指定翻譯引擎（'google'、'yandex'、'bing'、'libretranslate' 或 'lingva'），預"
-"設使用 Google。"
+"指定翻譯引擎"
+"（'google'、'yandex'、'bing'、'deepl'、'libretranslate'、'mymemory' 或 "
+"'reverso'），預設使用 Google。"
 
 #: src/cli.cpp:171
 msgctxt "Cli|"
@@ -74,31 +64,20 @@ msgid ""
 msgstr "指定 Mozhi 實體網址。預設會使用應用程式設定裡指定的實體網址。"
 
 #: src/cli.cpp:175
-#, fuzzy, qt-format
-#| msgctxt "Cli|"
-#| msgid ""
-#| "Specify translation provider ('copy' or 'mozhi'). Provider from app "
-#| "settings will be used by default."
+#, qt-format
 msgctxt "Cli|"
 msgid ""
 "Specify translation provider (%1). Provider from app settings will be used "
 "by default."
-msgstr ""
-"指定翻譯提供者（'copy' 或 'mozhi'）。預設會使用應用程式設定裡指定的提供者。"
+msgstr "指定翻譯提供者（%1）。預設會使用應用程式設定裡指定的提供者。"
 
 #: src/cli.cpp:182
-#, fuzzy, qt-format
-#| msgctxt "Cli|"
-#| msgid ""
-#| "Specify TTS provider ('none', 'mozhi', 'qt', or 'piper'). Provider from "
-#| "app settings will be used by default."
+#, qt-format
 msgctxt "Cli|"
 msgid ""
 "Specify TTS provider (%1). Provider from app settings will be used by "
 "default."
-msgstr ""
-"指定 TTS 提供者（'none'、'mozhi'、'qt' 或 'piper'）。預設會使用應用程式設定裡"
-"指定的提供者。"
+msgstr "指定 TTS 提供者（%1）。預設會使用應用程式設定裡指定的提供者。"
 
 #: src/cli.cpp:185
 msgctxt "Cli|"
@@ -124,7 +103,7 @@ msgstr "將標準輸入文字加入原文。"
 #: src/cli.cpp:190
 msgctxt "Cli|"
 msgid "Read source text from an image using the configured OCR engine."
-msgstr ""
+msgstr "用設定的 OCR 引擎來從圖片讀取原文文字。"
 
 #: src/cli.cpp:191
 msgctxt "Cli|"
@@ -245,7 +224,7 @@ msgstr "無法以 %1 初始化 Tesseract"
 #: src/cli.cpp:485
 msgctxt "Cli|"
 msgid "Error: No OCR engine is available"
-msgstr ""
+msgstr "錯誤：沒有可用的 OCR 引擎"
 
 #: src/cli.cpp:493
 msgctxt "Cli|"
@@ -401,12 +380,9 @@ msgid "crashed while starting"
 msgstr ""
 
 #: src/core/translationsession.cpp:447
-#, fuzzy
-#| msgctxt "SettingsDialog|"
-#| msgid "No updates available."
 msgctxt "TranslationSession|"
 msgid "No OCR engine available"
-msgstr "無可用更新。"
+msgstr "沒有可用的 OCR 引擎"
 
 #: src/core/translationsession.cpp:448
 msgctxt "TranslationSession|"
@@ -416,28 +392,22 @@ msgstr ""
 #: src/core/translationsession.cpp:460
 msgctxt "TesseractOcr|"
 msgid "OCR is not configured"
-msgstr ""
+msgstr "OCR 尚未設定"
 
 #: src/core/translationsession.cpp:461
-#, fuzzy
-#| msgctxt "Ocr|"
-#| msgid "You should set at least one OCR language in the application settings"
 msgctxt "TesseractOcr|"
 msgid "Set up the OCR engine in the application settings"
-msgstr "您應該在應用程式中設定至少一種 OCR 語言"
+msgstr "請在應用程式設定裡先設定好 OCR 引擎"
 
 #: src/frontend/frontendregistry.cpp:23
-#, fuzzy
-#| msgctxt "SettingsDialog|"
-#| msgid "Main window"
 msgctxt "FrontendRegistry|"
 msgid "Graphical window"
-msgstr "主視窗"
+msgstr "圖形視窗"
 
 #: src/frontend/frontendregistry.cpp:24
 msgctxt "FrontendRegistry|"
 msgid "Command line"
-msgstr ""
+msgstr "命令列"
 
 #: src/frontend/guifrontend.cpp:45
 #, qt-format
@@ -452,17 +422,11 @@ msgid "D-Bus service %1 is already registered by another application"
 msgstr "D-Bus 服務 %1 已經被另一個應用程式註冊"
 
 #: src/gui/translationhtmlformatter.cpp:33
-#, fuzzy
-#| msgctxt "MozhiTranslationProvider|"
-#| msgid "translation options:"
 msgctxt "TranslationHtmlFormatter|"
 msgid "translation options:"
 msgstr "翻譯選項："
 
 #: src/gui/translationhtmlformatter.cpp:47
-#, fuzzy
-#| msgctxt "MozhiTranslationProvider|"
-#| msgid "examples:"
 msgctxt "TranslationHtmlFormatter|"
 msgid "examples:"
 msgstr "範例："
@@ -533,44 +497,29 @@ msgid "Edit languages"
 msgstr "編輯語言"
 
 #: src/languagesdialog.ui:24
-#, fuzzy
-#| msgctxt "LanguagesDialog|"
-#| msgid "Current languages:"
 msgctxt "LanguagesDialog|"
 msgid "Add to current languages"
-msgstr "目前語言："
+msgstr "新增到目前語言"
 
 #: src/languagesdialog.ui:38
-#, fuzzy
-#| msgctxt "SettingsDialog|"
-#| msgid "Force source language detection"
 msgctxt "LanguagesDialog|"
 msgid "Move language down"
-msgstr "強制偵測原文語言"
+msgstr "將語言下移"
 
 #: src/languagesdialog.ui:55
-#, fuzzy
-#| msgctxt "LanguagesDialog|"
-#| msgid "Current languages:"
 msgctxt "LanguagesDialog|"
 msgid "Remove from current languages"
-msgstr "目前語言："
+msgstr "從目前語言中移除"
 
 #: src/languagesdialog.ui:69
-#, fuzzy
-#| msgctxt "MainWindow|"
-#| msgid "Swap languages"
 msgctxt "LanguagesDialog|"
 msgid "Search languages"
-msgstr "交換語言"
+msgstr "搜尋語言"
 
 #: src/languagesdialog.ui:79
-#, fuzzy
-#| msgctxt "LanguagesDialog|"
-#| msgid "Available languages:"
 msgctxt "LanguagesDialog|"
 msgid "Move language up"
-msgstr "可用語言："
+msgstr "將語言上移"
 
 #: src/languagesdialog.ui:109
 msgctxt "LanguagesDialog|"
@@ -585,36 +534,27 @@ msgstr "目前語言："
 #: src/llm/knownendpoints.cpp:31
 msgctxt "AppSettings|"
 msgid "OpenAI-compatible (custom)"
-msgstr ""
+msgstr "OpenAI 相容（自訂）"
 
 #: src/main.cpp:34
-#, fuzzy, qt-format
-#| msgctxt "Cli|"
-#| msgid "Error: Unknown engine"
+#, qt-format
 msgctxt "main|"
 msgid "Error: Unknown frontend '%1'"
-msgstr "錯誤：未知引擎"
+msgstr "錯誤：未知前端 '%1'"
 
 #: src/main.cpp:42
-#, fuzzy, qt-format
-#| msgctxt "UpdaterDialog|"
-#| msgid "Available version:"
+#, qt-format
 msgctxt "main|"
 msgid "Available frontends: %1"
-msgstr "可用版本："
+msgstr "可用前端：%1"
 
 #: src/mainwindow.cpp:189
-#, fuzzy
-#| msgctxt "Ocr|"
-#| msgid "Unable to set OCR languages"
 msgctxt "TesseractOcr|"
 msgid "Unable to set OCR languages"
 msgstr "無法設定 OCR 語言"
 
 #: src/mainwindow.cpp:190
-#, fuzzy, qt-format
-#| msgctxt "Ocr|"
-#| msgid "Unable to initialize Tesseract with %1"
+#, qt-format
 msgctxt "TesseractOcr|"
 msgid "Unable to initialize Tesseract with %1"
 msgstr "無法以 %1 初始化 Tesseract"
@@ -691,9 +631,7 @@ msgstr ""
 "請檢查您的 TTS 設定或是嘗試別的嗓音/地域。"
 
 #: src/mainwindow.cpp:1188 src/mainwindow.cpp:1200
-#, fuzzy, qt-format
-#| msgctxt "Cli|"
-#| msgid "Error: %1"
+#, qt-format
 msgctxt "MainWindow|"
 msgid "Error: %1"
 msgstr "錯誤：%1"
@@ -702,13 +640,13 @@ msgstr "錯誤：%1"
 #, qt-format
 msgctxt "MainWindow|"
 msgid "Image too large (%1 MP). Max %2 MP."
-msgstr ""
+msgstr "圖片太大了（%1 MP）。必須在 %2 MP 以下。"
 
 #: src/mainwindow.cpp:2170
 #, qt-format
 msgctxt "MainWindow|"
 msgid "OCR failed: %1"
-msgstr ""
+msgstr "OCR 失敗：%1"
 
 #: src/mainwindow.cpp:2204 src/mainwindow.cpp:2261
 #, qt-format
@@ -717,20 +655,20 @@ msgid ""
 "Cannot open image:\n"
 "%1"
 msgstr ""
+"無法開啟圖片：\n"
+"%1"
 
 #: src/mainwindow.cpp:2252 src/mainwindow.cpp:2261
 msgctxt "MainWindow|"
 msgid "Open image"
-msgstr ""
+msgstr "開啟圖片"
 
 #: src/mainwindow.cpp:2254
-#, fuzzy
-#| msgctxt "SettingsDialog|"
-#| msgid "Images (*.png *.ico *.svg *.jpg);;All files()"
 msgctxt "MainWindow|"
 msgid ""
 "Images (*.png *.jpg *.jpeg *.bmp *.gif *.webp *.tif *.tiff);;All files (*)"
-msgstr "圖片 (*.png *.ico *.svg *.jpg);;所有檔案()"
+msgstr ""
+"圖片 (*.png *.jpg *.jpeg *.bmp *.gif *.webp *.tif *.tiff);;所有檔案 (*)"
 
 #: src/mainwindow.ui:14
 msgctxt "MainWindow|"
@@ -760,12 +698,12 @@ msgstr "取消"
 #: src/mainwindow.ui:96 src/mainwindow.ui:99
 msgctxt "MainWindow|"
 msgid "Start/pause saying the source text aloud"
-msgstr ""
+msgstr "播放/暫停原文語音"
 
 #: src/mainwindow.ui:147 src/mainwindow.ui:150
 msgctxt "MainWindow|"
 msgid "Stop saying the source text aloud"
-msgstr ""
+msgstr "停止原文語音"
 
 #: src/mainwindow.ui:160 src/mainwindow.ui:163
 msgctxt "MainWindow|"
@@ -773,12 +711,9 @@ msgid "Copy source text to the clipboard"
 msgstr "複製原文到剪貼簿"
 
 #: src/mainwindow.ui:173 src/mainwindow.ui:176
-#, fuzzy
-#| msgctxt "ShortcutsModel|"
-#| msgid "Recognize text in screen area"
 msgctxt "MainWindow|"
 msgid "Recognize text in an image file"
-msgstr "辨識螢幕區域內的文字"
+msgstr "辨識圖片內文字"
 
 #: src/mainwindow.ui:186 src/mainwindow.ui:189
 msgctxt "MainWindow|"
@@ -804,12 +739,12 @@ msgstr "譯文"
 #: src/mainwindow.ui:256 src/mainwindow.ui:259
 msgctxt "MainWindow|"
 msgid "Start/pause saying the translated text aloud"
-msgstr ""
+msgstr "播放/暫停譯文語音"
 
 #: src/mainwindow.ui:307 src/mainwindow.ui:310
 msgctxt "MainWindow|"
 msgid "Stop saying the translated text aloud"
-msgstr ""
+msgstr "停止譯文語音"
 
 #: src/mainwindow.ui:400 src/mainwindow.ui:403
 msgctxt "MainWindow|"
@@ -834,75 +769,57 @@ msgstr "應用程式設定"
 #: src/modulestatus.cpp:272
 msgctxt "ModuleStatus|"
 msgid "Waiting for capture"
-msgstr ""
+msgstr "正在等待截圖"
 
 #: src/modulestatus.cpp:274
-#, fuzzy
-#| msgctxt "SettingsDialog|"
-#| msgid "Select icon"
 msgctxt "ModuleStatus|"
 msgid "Select a region"
-msgstr "選擇圖示"
+msgstr "選取範圍"
 
 #: src/modulestatus.cpp:276
 msgctxt "ModuleStatus|"
 msgid "Recognizing text"
-msgstr ""
+msgstr "正在辨識文字"
 
 #: src/modulestatus.cpp:278
-#, fuzzy
-#| msgctxt "MainWindow|"
-#| msgid "Translation"
 msgctxt "ModuleStatus|"
 msgid "Translating"
-msgstr "譯文"
+msgstr "正在翻譯"
 
 #: src/modulestatus.cpp:280
-#, fuzzy
-#| msgctxt "MainWindow|"
-#| msgid "Unable to detect language"
 msgctxt "ModuleStatus|"
 msgid "Detecting language"
-msgstr "無法偵測語言"
+msgstr "正在偵測語言"
 
 #: src/modulestatus.cpp:282
 msgctxt "ModuleStatus|"
 msgid "Preparing speech"
-msgstr ""
+msgstr "正在準備語音"
 
 #: src/modulestatus.cpp:284
-#, fuzzy
-#| msgctxt "ShortcutsModel|"
-#| msgid "Stop text speaking"
 msgctxt "ModuleStatus|"
 msgid "Speaking"
-msgstr "停止朗讀文字"
+msgstr "正在朗讀"
 
 #: src/modulestatus.cpp:286
-#, fuzzy
-#| msgctxt "SettingsDialog|"
-#| msgid "Capture delay:"
 msgctxt "ModuleStatus|"
 msgid "Capture failed"
-msgstr "截圖延遲："
+msgstr "截圖失敗"
 
 #: src/modulestatus.cpp:288
 msgctxt "ModuleStatus|"
 msgid "OCR failed"
-msgstr ""
+msgstr "OCR 失敗"
 
 #: src/modulestatus.cpp:290
-#, fuzzy
-#| msgctxt "SettingsDialog|"
-#| msgid "Translation backend:"
 msgctxt "ModuleStatus|"
 msgid "Translation failed"
-msgstr "翻譯後端："
+msgstr "翻譯失敗"
 
 #: src/modulestatus.cpp:292
 msgctxt "ModuleStatus|"
 msgid "Speech error"
-msgstr ""
+msgstr "朗讀錯誤"
 
 #: src/ocr/screengrabbers/abstractscreengrabber.cpp:46
 #: src/ocr/screengrabbers/abstractscreengrabber.cpp:47
@@ -2225,7 +2142,7 @@ msgstr "實體錯誤：%1"
 #: src/onlinetranslator.cpp:1356
 msgctxt "OnlineTranslator|"
 msgid "Empty response"
-msgstr ""
+msgstr "空白回應"
 
 #: src/onlinetranslator.cpp:1367 src/onlinetranslator.cpp:1383
 msgctxt "OnlineTranslator|"
@@ -2239,6 +2156,8 @@ msgid ""
 "reasoning instead. Turn on \"Disable reasoning\" for this provider, or pick "
 "a model with a larger context."
 msgstr ""
+"模型在轉譯任何資訊前就耗盡 token 在思考上了。請考慮為此提供者設定「停用推"
+"理」，或是選取前後文窗口更大的模型。"
 
 #: src/plugins/ocr/llm/llmocr.cpp:264
 #, qt-format
@@ -2248,6 +2167,8 @@ msgid ""
 "of its %2 token limit. Try a smaller region, or a model with a larger "
 "context."
 msgstr ""
+"模型在轉譯任何資訊前就耗盡 token 了：圖片用了 %1 個 token，上限是 %2。請試著"
+"縮小範圍，或是選取前後文窗口更大的模型。"
 
 #: src/plugins/ocr/llm/llmocr.cpp:269
 msgctxt "LlmOcr|"
@@ -2255,37 +2176,32 @@ msgid ""
 "The model ran out of tokens before transcribing anything. Try a smaller "
 "region, or a model with a larger context."
 msgstr ""
+"模型在轉譯任何資訊前就耗盡 token 了。請試著縮小範圍，或是選取前後文窗口更大的"
+"模型。"
 
 #: src/plugins/ocr/llm/llmocr.cpp:273 src/plugins/ocr/llm/llmocr.cpp:509
-#, fuzzy, qt-format
-#| msgctxt "Cli|"
-#| msgid "Error: %1"
+#, qt-format
 msgctxt "LlmOcr|"
 msgid "LLM OCR error: %1"
-msgstr "錯誤：%1"
+msgstr "LLM OCR 錯誤：%1"
 
 #: src/plugins/ocr/llm/llmocr.cpp:275
 msgctxt "LlmOcr|"
 msgid "The model returned no text for this image."
-msgstr ""
+msgstr "模型為此圖片沒有回傳文字。"
 
 #: src/plugins/ocr/llm/llmocr.cpp:488
 msgctxt "LlmOcr|"
 msgid "LLM OCR request timed out"
-msgstr ""
+msgstr "LLM OCR 請求逾時"
 
 #: src/plugins/ocr/tesseract/tesseractocr.cpp:146
-#, fuzzy, qt-format
-#| msgctxt "Ocr|"
-#| msgid "%1 is not a valid Tesseract parameter name."
+#, qt-format
 msgctxt "TesseractOcr|"
 msgid "%1 is not a valid Tesseract parameter name."
 msgstr "%1 不是一個有效的 Tesseract 參數名稱。"
 
 #: src/plugins/ocr/tesseract/tesseractplugin.cpp:23
-#, fuzzy
-#| msgctxt "SettingsDialog|"
-#| msgid "Languages"
 msgctxt "TesseractOcrPlugin|"
 msgid "Languages"
 msgstr "語言"
@@ -2293,23 +2209,17 @@ msgstr "語言"
 #: src/plugins/ocr/tesseract/tesseractplugin.cpp:28
 msgctxt "TesseractOcrPlugin|"
 msgid "Language data directory"
-msgstr ""
+msgstr "語言資料目錄"
 
 #: src/plugins/ocr/tesseract/tesseractplugin.cpp:33
-#, fuzzy
-#| msgctxt "SettingsDialog|"
-#| msgid "Convert line breaks"
 msgctxt "TesseractOcrPlugin|"
 msgid "Convert line breaks"
 msgstr "轉換換行符號"
 
 #: src/plugins/translation/localai/localaitranslationprovider.cpp:184
-#, fuzzy
-#| msgctxt "OnlineTranslator|"
-#| msgid "Selected translation language %1 is not supported for %2"
 msgctxt "LocalAiTranslationProvider|"
 msgid "Destination language is not supported"
-msgstr "選定的翻譯語言 %1 不支援 %2"
+msgstr "目標語言不支援"
 
 #: src/plugins/translation/localai/localaitranslationprovider.cpp:435
 #, qt-format
@@ -2366,28 +2276,19 @@ msgid "LocalAI request timed out"
 msgstr ""
 
 #: src/plugins/translation/localai/localaitranslationprovider.cpp:569
-#, fuzzy
-#| msgctxt "OnlineTranslator|"
-#| msgid "Language detection is not supported for %1"
 msgctxt "LocalAiTranslationProvider|"
 msgid "Language detection timed out"
-msgstr "%1 不支援語言偵測"
+msgstr "語言偵測逾時"
 
 #: src/plugins/translation/localai/localaitranslationprovider.cpp:637
-#, fuzzy
-#| msgctxt "OnlineTranslator|"
-#| msgid "Operation aborted by user"
 msgctxt "LocalAiTranslationProvider|"
 msgid "Translation aborted by user"
-msgstr "操作已被使用者取消"
+msgstr "翻譯已被使用者取消"
 
 #: src/plugins/translation/mozhi/mozhiplugin.cpp:30
-#, fuzzy
-#| msgctxt "SettingsDialog|"
-#| msgid "Mozhi instance URL"
 msgctxt "MozhiTranslationPlugin|"
 msgid "Instance URL"
-msgstr "Mozhi 實體網址"
+msgstr "實例網址"
 
 #: src/plugins/translation/mozhi/mozhiplugin.cpp:31
 msgctxt "MozhiTranslationPlugin|"
@@ -2397,7 +2298,7 @@ msgstr ""
 #: src/plugins/translation/mozhi/mozhiplugin.cpp:40
 msgctxt "MozhiTranslationPlugin|"
 msgid "Engine"
-msgstr ""
+msgstr "引擎"
 
 #: src/plugins/translation/mozhi/mozhiplugin.cpp:41
 msgctxt "MozhiTranslationPlugin|"
@@ -2405,36 +2306,25 @@ msgid "Which upstream translator the instance should use."
 msgstr ""
 
 #: src/plugins/translation/mozhi/mozhiplugin.cpp:46
-#, fuzzy
-#| msgctxt "MainWindow|"
-#| msgid "Crow Translate"
 msgctxt "MozhiTranslationPlugin|"
 msgid "LibreTranslate API key"
-msgstr "Crow Translate"
+msgstr "LibreTranslate API 金鑰"
 
 #: src/plugins/translation/mozhi/mozhiplugin.cpp:51
-#, fuzzy
-#| msgctxt "MainWindow|"
-#| msgid "Crow Translate"
 msgctxt "MozhiTranslationPlugin|"
 msgid "Contact LibreTranslate directly"
-msgstr "Crow Translate"
+msgstr "直接聯繫 LibreTranslate"
 
 #: src/plugins/translation/mozhi/mozhitranslationprovider.cpp:79
-#, fuzzy
-#| msgctxt "OnlineTranslator|"
-#| msgid "Operation aborted by user"
 msgctxt "MozhiTranslationProvider|"
 msgid "Translation aborted by user"
-msgstr "操作已被使用者取消"
+msgstr "翻譯已被使用者取消"
 
 #: src/plugins/translation/mozhi/mozhitranslationprovider.cpp:140
-#, fuzzy, qt-format
-#| msgctxt "OnlineTranslator|"
-#| msgid "Selected translation language %1 is not supported for %2"
+#, qt-format
 msgctxt "MozhiTranslationProvider|"
 msgid "Destination language '%1' is not supported"
-msgstr "選定的翻譯語言 %1 不支援 %2"
+msgstr "目標語言 '%1' 不支援"
 
 #: src/plugins/translation/mozhi/mozhitranslationprovider.cpp:148
 #, fuzzy, qt-format
@@ -2862,7 +2752,7 @@ msgstr ""
 #: src/settings/settingsdialog.cpp:409
 msgctxt "SettingsDialog|"
 msgid "Disable reasoning"
-msgstr ""
+msgstr "停用推理"
 
 #: src/settings/settingsdialog.cpp:416
 #, qt-format
@@ -2878,7 +2768,7 @@ msgstr ""
 #: src/settings/settingsdialog.cpp:481
 msgctxt "SettingsDialog|"
 msgid "OCR engine:"
-msgstr ""
+msgstr "OCR 引擎："
 
 #: src/settings/settingsdialog.cpp:489
 msgctxt "SettingsDialog|"
@@ -2916,7 +2806,7 @@ msgstr ""
 #: src/settings/settingsdialog.cpp:572
 msgctxt "SettingsDialog|"
 msgid "Reset OCR prompt"
-msgstr ""
+msgstr "重設 OCR 提示詞"
 
 #: src/settings/settingsdialog.cpp:640
 msgctxt "SettingsDialog|"
@@ -3326,7 +3216,7 @@ msgstr "<html><head/><body><p>選擇圖示</p></body></html>"
 #: src/settings/settingsdialog.ui:635
 msgctxt "SettingsDialog|"
 msgid "Status bar"
-msgstr ""
+msgstr "狀態列"
 
 #: src/settings/settingsdialog.ui:641
 #, fuzzy
@@ -3343,7 +3233,7 @@ msgstr "<html><head/><body><p>啟動應用程式時最小化到系統匣</p></bo
 #: src/settings/settingsdialog.ui:644
 msgctxt "SettingsDialog|"
 msgid "Show status bar"
-msgstr ""
+msgstr "顯示狀態列"
 
 #: src/settings/settingsdialog.ui:680
 msgctxt "SettingsDialog|"
@@ -3624,12 +3514,12 @@ msgstr "轉換換行符號"
 #: src/settings/settingsdialog.ui:1141
 msgctxt "SettingsDialog|"
 msgid "Add parameter"
-msgstr ""
+msgstr "新增參數"
 
 #: src/settings/settingsdialog.ui:1151
 msgctxt "SettingsDialog|"
 msgid "Remove parameter"
-msgstr ""
+msgstr "移除參數"
 
 #: src/settings/settingsdialog.ui:1187
 msgctxt "SettingsDialog|"
@@ -4033,33 +3923,27 @@ msgstr "值"
 #: src/statusstrip.cpp:128 src/statusstrip.cpp:143 src/statusstrip.cpp:144
 msgctxt "StatusStrip|"
 msgid "Ready"
-msgstr ""
+msgstr "已就緒"
 
 #: src/translator/atranslationprovider.cpp:20
-#, fuzzy
-#| msgctxt "SettingsDialog|"
-#| msgid "Force source language detection"
 msgctxt "ATranslationProvider|"
 msgid "Unsupported source language."
-msgstr "強制偵測原文語言"
+msgstr "不支援的原文語言。"
 
 #: src/translator/atranslationprovider.cpp:22
 msgctxt "ATranslationProvider|"
 msgid "Unsupported destination language."
-msgstr ""
+msgstr "不支援的目標語言。"
 
 #: src/translator/atranslationprovider.cpp:24
-#, fuzzy
-#| msgctxt "SettingsDialog|"
-#| msgid "Enable translation options"
 msgctxt "ATranslationProvider|"
 msgid "User aborted translation in progress"
-msgstr "啟用翻譯選項"
+msgstr "使用者終止了進行中的翻譯"
 
 #: src/translator/atranslationprovider.cpp:28
 msgctxt "ATranslationProvider|"
 msgid "Unknown error"
-msgstr ""
+msgstr "未知的錯誤"
 
 #: src/trayicon.cpp:26 src/trayicon.cpp:65
 msgctxt "TrayIcon|"
@@ -4079,7 +3963,7 @@ msgstr "離開"
 #: src/trayicon.cpp:30 src/trayicon.cpp:67
 msgctxt "TrayIcon|"
 msgid "Report Bug…"
-msgstr ""
+msgstr "回報問題…"
 
 #: src/trayicon.cpp:73
 msgctxt "TrayIcon|"
