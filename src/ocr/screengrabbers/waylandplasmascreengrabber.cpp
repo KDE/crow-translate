@@ -10,20 +10,16 @@
 #include <QCursor>
 #include <QDBusInterface>
 #include <QDBusReply>
-#include <QDBusUnixFileDescriptor>
 #include <QDebug>
 #include <QGuiApplication>
-#include <QPixmap>
 #include <QScreen>
 #include <QSystemTrayIcon>
-#include <QWindow>
 #include <QtConcurrent>
 
+#include <array>
 #include <fcntl.h>
 #include <sys/select.h>
 #include <unistd.h>
-
-using ScreenImagesMap = QMap<const QScreen *, QImage>;
 
 WaylandPlasmaScreenGrabber::WaylandPlasmaScreenGrabber(QObject *parent)
     : DBusScreenGrabber(parent)
@@ -31,9 +27,6 @@ WaylandPlasmaScreenGrabber::WaylandPlasmaScreenGrabber(QObject *parent)
                   QStringLiteral("/org/kde/KWin/ScreenShot2"),
                   QStringLiteral("org.kde.KWin.ScreenShot2"))
 {
-    const static int id = qRegisterMetaType<ScreenImagesMap>("ScreenImagesMap");
-    Q_UNUSED(id)
-
     // Get interface version on construction
     m_version = getInterfaceVersion();
     qDebug() << "WaylandPlasmaScreenGrabber: Detected KWin ScreenShot2 interface version:" << m_version;
@@ -49,103 +42,121 @@ bool WaylandPlasmaScreenGrabber::isAvailable()
 
 void WaylandPlasmaScreenGrabber::grab()
 {
-    QVarLengthArray<int, 2> pipe{0, 0};
+    cancel();
+    if (m_version >= 4)
+        capture(Capture::ActiveScreen);
+    else if (m_version == 3)
+        capture(Capture::Workspace);
+    else
+        capture(Capture::Screen);
+}
+
+void WaylandPlasmaScreenGrabber::capture(Capture mode)
+{
+    std::array<int, 2> pipe;
     if (pipe2(pipe.data(), O_CLOEXEC | O_NONBLOCK) != 0) {
         std::array<char, 80> tmp_buf{};
         showError(tr("Unable to create pipe: %1.").arg(strerror_r(errno, tmp_buf.data(), tmp_buf.size())));
         return;
     }
 
+    QDBusUnixFileDescriptor reader;
+    reader.giveFileDescriptor(pipe[0]);
+    QDBusUnixFileDescriptor writer;
+    writer.giveFileDescriptor(pipe[1]);
+
     QVariantMap options;
     options["include-cursor"] = false;
     options["native-resolution"] = true;
 
+    QString screenName;
     QDBusPendingReply<QVariantMap> reply;
-
-    if (m_version >= 4) {
-        // Version 4+: Use CaptureActiveScreen, extracts screen info from result
-        qDebug() << "WaylandPlasmaScreenGrabber: Using CaptureActiveScreen (version 4+)";
-        reply = m_interface.asyncCall(QStringLiteral("CaptureActiveScreen"),
-                                      QVariant::fromValue(options),
-                                      QVariant::fromValue(QDBusUnixFileDescriptor(pipe[1])));
-    } else if (m_version >= 3) {
-        // Version 3: Use CaptureWorkspace, detect screen from geometry/cursor
-        qDebug() << "WaylandPlasmaScreenGrabber: Using CaptureWorkspace (version 3)";
-        reply = m_interface.asyncCall(QStringLiteral("CaptureWorkspace"),
-                                      QVariant::fromValue(options),
-                                      QVariant::fromValue(QDBusUnixFileDescriptor(pipe[1])));
-    } else {
-        // Version 2 fallback: Use CaptureScreen with detected screen
-        qDebug() << "WaylandPlasmaScreenGrabber: Using CaptureScreen fallback (version 2)";
-        auto *screen = QGuiApplication::screenAt(QCursor::pos());
-        if (screen == nullptr) {
-            close(pipe[0]);
-            close(pipe[1]);
+    switch (mode) {
+    case Capture::ActiveScreen:
+        reply = m_interface.asyncCall(QStringLiteral("CaptureActiveScreen"), options, QVariant::fromValue(writer));
+        break;
+    case Capture::Workspace:
+        reply = m_interface.asyncCall(QStringLiteral("CaptureWorkspace"), options, QVariant::fromValue(writer));
+        break;
+    case Capture::Screen: {
+        const auto *screen = QGuiApplication::screenAt(QCursor::pos());
+        if (!screen) {
             showError(tr("Unable to detect active screen for screenshot"));
             return;
         }
-        m_screen = screen;
-        reply = m_interface.asyncCall(QStringLiteral("CaptureScreen"),
-                                      QVariant::fromValue(m_screen->name()),
-                                      QVariant::fromValue(options),
-                                      QVariant::fromValue(QDBusUnixFileDescriptor(pipe[1])));
+        screenName = screen->name();
+        reply = m_interface.asyncCall(QStringLiteral("CaptureScreen"), screenName, options, QVariant::fromValue(writer));
+        break;
     }
+    case Capture::Interactive:
+        options["include-decoration"] = true;
+        options["include-shadow"] = true;
+        reply = m_interface.asyncCall(QStringLiteral("CaptureInteractive"), 1u, options, QVariant::fromValue(writer));
+        break;
+    }
+
     m_callWatcher = new QDBusPendingCallWatcher(reply, this);
+    connect(m_callWatcher, &QDBusPendingCallWatcher::finished, this, [this, reader, mode, screenName](QDBusPendingCallWatcher *watcher) {
+        if (watcher != m_callWatcher)
+            return;
 
-    connect(m_callWatcher, &QDBusPendingCallWatcher::finished, [this, socketDescriptor = pipe[0]] {
-        const QDBusPendingReply<QVariantMap> reply = readReply<void>();
-
-        if (!reply.isValid()) {
-            const QDBusError error = reply.error();
-            const QString errorMsg = error.message();
-            qDebug() << "WaylandPlasmaScreenGrabber: D-Bus call failed:" << errorMsg;
-            qDebug() << "WaylandPlasmaScreenGrabber: D-Bus error type:" << error.type();
-            qDebug() << "WaylandPlasmaScreenGrabber: D-Bus error name:" << error.name();
-
-            // Check for permission/authorization errors using D-Bus error type
-            if (error.name() == "org.kde.KWin.ScreenShot2.Error.NoAuthorized") {
+        const auto reply = readReply<QVariantMap>();
+        if (reply.isError()) {
+            if (mode != Capture::Interactive && reply.error().name() == "org.kde.KWin.ScreenShot2.Error.NoAuthorized") {
                 showPermissionWarning();
-                fallbackToCaptureInteractive();
+                capture(Capture::Interactive);
                 return;
             }
-
-            showError(errorMsg);
+            showError(reply.error().message());
             return;
         }
 
-        const QVariantMap result = reply.value();
-        // Store screen info for version 4+ which provides screen name in result
-        if (m_version >= 4 && result.contains("screen")) {
-            const QString screenName = result["screen"].toString();
-            qDebug() << "WaylandPlasmaScreenGrabber: CaptureActiveScreen returned screen:" << screenName;
-            // Find screen by name
-            const auto screens = QGuiApplication::screens();
-            for (auto *screen : screens) {
-                if (screen->name() == screenName) {
-                    m_screen = screen;
-                    break;
-                }
-            }
-        }
+        QVariantMap metadata = reply.value();
+        if (mode == Capture::Screen)
+            metadata.insert("screen", screenName);
 
-        startReading(socketDescriptor, result);
+        m_readImageFuture = QtConcurrent::run(&WaylandPlasmaScreenGrabber::readScreenshot, reader, metadata);
+        m_readImageFuture.then(this, [this, mode, metadata](Screenshot result) {
+            if (result.image.isNull()) {
+                showError(result.error);
+            } else if (mode == Capture::Workspace) {
+                detectScreenFromWorkspace(result.image, QCursor::pos());
+            } else {
+                deliverScreen(result.image, metadata);
+            }
+        });
     });
-    close(pipe[1]);
 }
 
 void WaylandPlasmaScreenGrabber::cancel()
 {
     DBusScreenGrabber::cancel();
-
     m_readImageFuture.cancel();
 }
 
-void WaylandPlasmaScreenGrabber::startReading(int socketDescriptor, const QVariantMap &metadata)
+void WaylandPlasmaScreenGrabber::deliverScreen(QImage image, const QVariantMap &metadata)
 {
-    m_readImageFuture = QtConcurrent::run([this, socketDescriptor, metadata] {
-        readPixmapFromSocket(socketDescriptor, metadata);
-        close(socketDescriptor);
-    });
+    const QString name = metadata.value("screen").toString();
+    QScreen *screen = nullptr;
+    const auto screens = QGuiApplication::screens();
+    for (auto *candidate : screens) {
+        if (!name.isEmpty() && candidate->name() == name) {
+            screen = candidate;
+            break;
+        }
+    }
+    if (!screen)
+        screen = QGuiApplication::screenAt(QCursor::pos());
+    if (!screen)
+        screen = QGuiApplication::primaryScreen();
+    if (!screen) {
+        showError(tr("Unable to determine target screen"));
+        return;
+    }
+
+    const qreal scale = metadata.value("scale").toDouble();
+    image.setDevicePixelRatio(scale > 0.0 ? scale : screen->devicePixelRatio());
+    emit grabbed({{screen, image}});
 }
 
 namespace
@@ -169,65 +180,44 @@ QImage imageFromRawData(const QByteArray &data, const QVariantMap &metadata)
 }
 } // namespace
 
-void WaylandPlasmaScreenGrabber::readPixmapFromSocket(int socketDescriptor, const QVariantMap &metadata)
+void WaylandPlasmaScreenGrabber::readScreenshot(QPromise<Screenshot> &promise, const QDBusUnixFileDescriptor &reader, const QVariantMap &metadata)
 {
+    const int socketDescriptor = reader.fileDescriptor();
     QByteArray data;
     fd_set readset;
     FD_ZERO(&readset);
     FD_SET(socketDescriptor, &readset);
     timeval timeout{30, 0};
-    QVarLengthArray<char, 4096 * 16> buffer;
+    std::array<char, 4096 * 16> buffer;
 
     forever {
-        if (m_readImageFuture.isCanceled())
+        if (promise.isCanceled())
             return;
 
         const int ready = select(FD_SETSIZE, &readset, nullptr, nullptr, &timeout);
         if (ready < 0) {
             std::array<char, 80> tmp_buf{};
-            QMetaObject::invokeMethod(this, "showError", Q_ARG(QString, tr("Unable to wait for socket readiness: %1.").arg(strerror_r(errno, tmp_buf.data(), tmp_buf.size()))));
+            promise.addResult(Screenshot{{}, tr("Unable to wait for socket readiness: %1.").arg(strerror_r(errno, tmp_buf.data(), tmp_buf.size()))});
             return;
         }
 
         if (ready == 0) {
-            QMetaObject::invokeMethod(this, "showError", Q_ARG(QString, tr("Timeout reading from pipe.")));
+            promise.addResult(Screenshot{{}, tr("Timeout reading from pipe.")});
             return;
         }
 
-        const ssize_t bytesRead = read(socketDescriptor, buffer.data(), buffer.capacity());
+        const ssize_t bytesRead = read(socketDescriptor, buffer.data(), buffer.size());
         if (bytesRead < 0) {
             std::array<char, 80> tmp_buf{};
-            QMetaObject::invokeMethod(this, "showError", Q_ARG(QString, tr("Unable to read data from socket: %1.").arg(strerror_r(errno, tmp_buf.data(), tmp_buf.size()))));
+            promise.addResult(Screenshot{{}, tr("Unable to read data from socket: %1.").arg(strerror_r(errno, tmp_buf.data(), tmp_buf.size()))});
             return;
         }
         if (bytesRead == 0) {
-            QImage rawImage = imageFromRawData(data, metadata);
-            if (rawImage.isNull()) {
-                QMetaObject::invokeMethod(this, "showError", Q_ARG(QString, tr("Received invalid or incomplete screenshot data.")));
-                return;
-            }
-
-            if (m_version >= 3 && (m_screen == nullptr)) {
-                // For version 3+ CaptureWorkspace, detect the screen from the full workspace image
-                detectScreenFromWorkspace(rawImage, QCursor::pos());
-                return;
-            }
-
-            // For version 4+ (CaptureActiveScreen) or version 2 (CaptureScreen), we already have the correct screen
-            if (m_screen == nullptr) {
-                // Fallback: use primary screen if we somehow don't have one set
-                m_screen = QGuiApplication::primaryScreen();
-            }
-
-            const qreal scale = metadata.value("scale").toDouble();
-            rawImage.setDevicePixelRatio(scale > 0.0 ? scale : m_screen->devicePixelRatio());
-
-            qDebug() << "WaylandPlasmaScreenGrabber: final image size:" << rawImage.size()
-                     << "dpr:" << rawImage.devicePixelRatio() << "screen:" << m_screen->name();
-
-            const QMetaMethod grabbed = QMetaMethod::fromSignal(&WaylandPlasmaScreenGrabber::grabbed);
-            grabbed.invoke(this, ScreenImagesMap{{m_screen, rawImage}});
-            m_screen = nullptr;
+            const QImage image = imageFromRawData(data, metadata);
+            if (image.isNull())
+                promise.addResult(Screenshot{{}, tr("Received invalid or incomplete screenshot data.")});
+            else
+                promise.addResult(Screenshot{image, {}});
             return;
         }
 
@@ -291,7 +281,7 @@ void WaylandPlasmaScreenGrabber::detectScreenFromWorkspace(const QImage &workspa
     }
 
     if (targetScreen == nullptr) {
-        QMetaObject::invokeMethod(this, "showError", Q_ARG(QString, tr("Unable to determine target screen")));
+        showError(tr("Unable to determine target screen"));
         return;
     }
 
@@ -325,16 +315,13 @@ void WaylandPlasmaScreenGrabber::detectScreenFromWorkspace(const QImage &workspa
     QImage screenImage = workspaceImage.copy(extractRect);
 
     if (screenImage.isNull()) {
-        QMetaObject::invokeMethod(this, "showError", Q_ARG(QString, tr("Failed to extract screen area from workspace")));
+        showError(tr("Failed to extract screen area from workspace"));
         return;
     }
 
     screenImage.setDevicePixelRatio(targetScreen->devicePixelRatio());
 
-    m_screen = targetScreen;
-    const QMetaMethod grabbed = QMetaMethod::fromSignal(&WaylandPlasmaScreenGrabber::grabbed);
-    grabbed.invoke(this, ScreenImagesMap{{m_screen, screenImage}});
-    m_screen = nullptr;
+    emit grabbed({{targetScreen, screenImage}});
 }
 
 void WaylandPlasmaScreenGrabber::showPermissionWarning()
@@ -352,62 +339,6 @@ void WaylandPlasmaScreenGrabber::showPermissionWarning()
         );
     } else {
         // Fallback to error dialog if no system tray
-        QMetaObject::invokeMethod(this, "showError", Q_ARG(QString, tr("Screenshot permission denied. Please grant permission in system settings or try interactive mode.")));
+        showError(tr("Screenshot permission denied. Please grant permission in system settings or try interactive mode."));
     }
-}
-
-void WaylandPlasmaScreenGrabber::fallbackToCaptureInteractive()
-{
-    qDebug() << "WaylandPlasmaScreenGrabber: Falling back to CaptureInteractive";
-
-    QVarLengthArray<int, 2> pipe{0, 0};
-    if (pipe2(pipe.data(), O_CLOEXEC | O_NONBLOCK) != 0) {
-        std::array<char, 80> tmp_buf{};
-        showError(tr("Unable to create pipe: %1.").arg(strerror_r(errno, tmp_buf.data(), tmp_buf.size())));
-        return;
-    }
-
-    QVariantMap options;
-    options["include-cursor"] = false;
-    options["include-decoration"] = true;
-    options["include-shadow"] = true;
-    options["native-resolution"] = true;
-
-    // Use CaptureInteractive with kind=1 (screen)
-    const QDBusPendingReply<QVariantMap> reply = m_interface.asyncCall(
-        QStringLiteral("CaptureInteractive"),
-        static_cast<uint>(1), // kind: 1 = screen
-        QVariant::fromValue(options),
-        QVariant::fromValue(QDBusUnixFileDescriptor(pipe[1])));
-
-    m_callWatcher = new QDBusPendingCallWatcher(reply, this);
-    connect(m_callWatcher, &QDBusPendingCallWatcher::finished, [this, socketDescriptor = pipe[0]] {
-        const QDBusPendingReply<QVariantMap> reply = readReply<void>();
-
-        if (!reply.isValid()) {
-            showError(reply.error().message());
-            return;
-        }
-
-        const QVariantMap result = reply.value();
-        // Prefer the screen reported in the result; fall back to the screen under the
-        // cursor, then the primary screen.
-        if (result.contains("screen")) {
-            const QString screenName = result["screen"].toString();
-            const auto screens = QGuiApplication::screens();
-            for (auto *screen : screens) {
-                if (screen->name() == screenName) {
-                    m_screen = screen;
-                    break;
-                }
-            }
-        }
-        if (m_screen == nullptr)
-            m_screen = QGuiApplication::screenAt(QCursor::pos());
-        if (m_screen == nullptr)
-            m_screen = QGuiApplication::primaryScreen();
-
-        startReading(socketDescriptor, result);
-    });
-    close(pipe[1]);
 }

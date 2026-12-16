@@ -11,9 +11,11 @@
 #include "dbusscreengrabber.h"
 
 #include <QDBusInterface>
+#include <QDBusUnixFileDescriptor>
 #include <QFuture>
 #include <QImage>
 #include <QPoint>
+#include <QPromise>
 
 class WaylandPlasmaScreenGrabber : public DBusScreenGrabber
 {
@@ -30,14 +32,23 @@ public slots:
     void cancel() override;
 
 private:
-    void startReading(int socketDescriptor, const QVariantMap &metadata);
-    void readPixmapFromSocket(int socketDescriptor, const QVariantMap &metadata);
+    enum class Capture { Screen,
+                         Workspace,
+                         ActiveScreen,
+                         Interactive };
+    struct Screenshot {
+        QImage image;
+        QString error;
+    };
+
+    void capture(Capture mode);
+    static void readScreenshot(QPromise<Screenshot> &promise, const QDBusUnixFileDescriptor &reader, const QVariantMap &metadata);
+    void deliverScreen(QImage image, const QVariantMap &metadata);
     void detectScreenFromWorkspace(const QImage &workspaceImage, const QPoint &cursorPos);
     void showPermissionWarning();
-    void fallbackToCaptureInteractive();
     uint getInterfaceVersion();
 
-    QFuture<void> m_readImageFuture;
+    QFuture<Screenshot> m_readImageFuture;
     //  https://invent.kde.org/plasma/kwin/-/blob/master/src/plugins/screenshot/org.kde.KWin.ScreenShot2.xml?ref_type=heads
     QDBusInterface m_interface;
     uint m_version = 0;
