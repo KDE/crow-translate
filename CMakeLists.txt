@@ -915,6 +915,11 @@ if(UNIX AND NOT APPLE)
       ecm_query_qt(QT_BIN_DIR QT_INSTALL_BINS)
     endif()
 
+    # KWin matches the requesting executable against the desktop entry.
+    set(DESKTOP_EXEC "${KDE_INSTALL_FULL_BINDIR}/${EXECUTABLE_NAME}")
+    if(DESKTOP_EXEC MATCHES " ")
+        set(DESKTOP_EXEC "\"${DESKTOP_EXEC}\"")
+    endif()
     configure_file(data/${DESKTOP_FILE}.in ${CMAKE_CURRENT_BINARY_DIR}/data/${DESKTOP_FILE} @ONLY)
 
     install(TARGETS ${PROJECT_NAME} ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
