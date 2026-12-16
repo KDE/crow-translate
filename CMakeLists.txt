@@ -921,7 +921,9 @@ if(UNIX AND NOT APPLE)
     endif()
 
     # KWin matches the requesting executable against the desktop entry.
-    set(DESKTOP_EXEC "${KDE_INSTALL_FULL_BINDIR}/${EXECUTABLE_NAME}")
+    if(NOT DEFINED DESKTOP_EXEC)
+        set(DESKTOP_EXEC "${KDE_INSTALL_FULL_BINDIR}/${EXECUTABLE_NAME}")
+    endif()
     if(DESKTOP_EXEC MATCHES " ")
         set(DESKTOP_EXEC "\"${DESKTOP_EXEC}\"")
     endif()
