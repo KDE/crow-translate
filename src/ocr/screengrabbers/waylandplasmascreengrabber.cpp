@@ -338,7 +338,6 @@ void WaylandPlasmaScreenGrabber::showPermissionWarning()
             5000 // 5 seconds
         );
     } else {
-        // Fallback to error dialog if no system tray
-        showError(tr("Screenshot permission denied. Please grant permission in system settings or try interactive mode."));
+        qWarning() << "KWin denied automatic capture, trying interactive capture";
     }
 }
