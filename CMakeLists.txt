@@ -684,6 +684,11 @@ elseif(WITH_PIPER_TTS)
         set(UCD_STATIC_LIB ${ESPEAKNG_BUILD_DIR}/src/espeak_ng_submodule-build/src/ucd-tools/libucd.a)
     endif()
 
+    set(ESPEAKNG_C_FLAGS "-D_FILE_OFFSET_BITS=64 -I${CMAKE_CURRENT_SOURCE_DIR}/src/3rdparty/espeak-ng/src/ucd-tools/src/include")
+    if(CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
+        string(APPEND ESPEAKNG_C_FLAGS " /FI\"${CMAKE_CURRENT_SOURCE_DIR}/cmake/espeak-ng-msvc.h\"")
+    endif()
+
     include(ExternalProject)
     ExternalProject_Add(espeak_ng_submodule
         SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/src/3rdparty/espeak-ng
@@ -703,7 +708,7 @@ elseif(WITH_PIPER_TTS)
             -DUSE_SPEECHPLAYER:BOOL=OFF
             -DEXTRA_cmn:BOOL=ON
             -DEXTRA_ru:BOOL=ON
-            "-DCMAKE_C_FLAGS=-D_FILE_OFFSET_BITS=64 -I${CMAKE_CURRENT_SOURCE_DIR}/src/3rdparty/espeak-ng/src/ucd-tools/src/include"
+            "-DCMAKE_C_FLAGS=${ESPEAKNG_C_FLAGS}"
         BUILD_BYPRODUCTS
             ${ESPEAKNG_STATIC_LIB}
             ${UCD_STATIC_LIB}
