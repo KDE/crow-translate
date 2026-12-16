@@ -30,8 +30,8 @@ public slots:
     void cancel() override;
 
 private:
-    void readPixmapFromSocket(int socketDescriptor, QImage::Format format, quint32 width, quint32 height, quint32 stride, qreal scale);
-    static QImage buildImageFromRawData(const QByteArray &data, quint32 width, quint32 height, quint32 stride, QImage::Format format);
+    void startReading(int socketDescriptor, const QVariantMap &metadata);
+    void readPixmapFromSocket(int socketDescriptor, const QVariantMap &metadata);
     void detectScreenFromWorkspace(const QImage &workspaceImage, const QPoint &cursorPos);
     void showPermissionWarning();
     void fallbackToCaptureInteractive();

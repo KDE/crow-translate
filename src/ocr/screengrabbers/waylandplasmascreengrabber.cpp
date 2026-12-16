@@ -114,18 +114,6 @@ void WaylandPlasmaScreenGrabber::grab()
         }
 
         const QVariantMap result = reply.value();
-        auto format = result["format"].value<QImage::Format>();
-        // "native-resolution" request returns raw pixel data, but
-        // QScreen::geometry() returns logical size (as in LowDPI),
-        // which is incompatible with screen scaling (HiDPI).
-        const quint32 width = result.value("width").toUInt();
-        const quint32 height = result.value("height").toUInt();
-        const quint32 stride = result.value("stride").toUInt();
-        const qreal scale = result.contains("scale") ? result["scale"].toDouble() : 0.0;
-
-        qDebug() << "WaylandPlasmaScreenGrabber: format:" << format << "width:" << width
-                 << "height:" << height << "stride:" << stride << "scale:" << scale;
-
         // Store screen info for version 4+ which provides screen name in result
         if (m_version >= 4 && result.contains("screen")) {
             const QString screenName = result["screen"].toString();
@@ -140,10 +128,7 @@ void WaylandPlasmaScreenGrabber::grab()
             }
         }
 
-        m_readImageFuture = QtConcurrent::run([this, socketDescriptor, format, width, height, stride, scale] {
-            readPixmapFromSocket(socketDescriptor, format, width, height, stride, scale);
-            close(socketDescriptor);
-        });
+        startReading(socketDescriptor, result);
     });
     close(pipe[1]);
 }
@@ -155,30 +140,36 @@ void WaylandPlasmaScreenGrabber::cancel()
     m_readImageFuture.cancel();
 }
 
-QImage WaylandPlasmaScreenGrabber::buildImageFromRawData(const QByteArray &data, quint32 width, quint32 height, quint32 stride, QImage::Format format)
+void WaylandPlasmaScreenGrabber::startReading(int socketDescriptor, const QVariantMap &metadata)
 {
-    if (width == 0 || height == 0)
-        return {};
-
-    const quint32 bytesPerLine = stride != 0 ? stride : width * 4;
-    const qint64 expectedSize = static_cast<qint64>(bytesPerLine) * static_cast<qint64>(height);
-
-    qDebug() << "WaylandPlasmaScreenGrabber: received" << data.size() << "bytes, expected" << expectedSize;
-
-    if (data.size() < expectedSize) {
-        qWarning() << "WaylandPlasmaScreenGrabber: Received less data than expected, screenshot would be garbled.";
-        return {};
-    }
-
-    const QImage view(reinterpret_cast<const uchar *>(data.constData()),
-                      static_cast<int>(width),
-                      static_cast<int>(height),
-                      static_cast<int>(bytesPerLine),
-                      format);
-    return view.copy();
+    m_readImageFuture = QtConcurrent::run([this, socketDescriptor, metadata] {
+        readPixmapFromSocket(socketDescriptor, metadata);
+        close(socketDescriptor);
+    });
 }
 
-void WaylandPlasmaScreenGrabber::readPixmapFromSocket(int socketDescriptor, QImage::Format format, quint32 width, quint32 height, quint32 stride, qreal scale)
+namespace
+{
+// ScreenShot2 supplies native pixel dimensions. QScreen::geometry() is logical.
+QImage imageFromRawData(const QByteArray &data, const QVariantMap &metadata)
+{
+    const int width = metadata.value("width").toInt();
+    const int height = metadata.value("height").toInt();
+    const auto format = metadata.value("format").value<QImage::Format>();
+    const qsizetype stride = metadata.value("stride").toInt();
+    if (width <= 0 || height <= 0 || stride < 0)
+        return {};
+
+    // A zero stride lets Qt derive the row size from the pixel format.
+    const QImage view(reinterpret_cast<const uchar *>(data.constData()), width, height, stride, format);
+    if (view.isNull() || data.size() < view.sizeInBytes())
+        return {};
+
+    return view.copy();
+}
+} // namespace
+
+void WaylandPlasmaScreenGrabber::readPixmapFromSocket(int socketDescriptor, const QVariantMap &metadata)
 {
     QByteArray data;
     fd_set readset;
@@ -210,7 +201,7 @@ void WaylandPlasmaScreenGrabber::readPixmapFromSocket(int socketDescriptor, QIma
             return;
         }
         if (bytesRead == 0) {
-            QImage rawImage = buildImageFromRawData(data, width, height, stride, format);
+            QImage rawImage = imageFromRawData(data, metadata);
             if (rawImage.isNull()) {
                 QMetaObject::invokeMethod(this, "showError", Q_ARG(QString, tr("Received invalid or incomplete screenshot data.")));
                 return;
@@ -228,6 +219,7 @@ void WaylandPlasmaScreenGrabber::readPixmapFromSocket(int socketDescriptor, QIma
                 m_screen = QGuiApplication::primaryScreen();
             }
 
+            const qreal scale = metadata.value("scale").toDouble();
             rawImage.setDevicePixelRatio(scale > 0.0 ? scale : m_screen->devicePixelRatio());
 
             qDebug() << "WaylandPlasmaScreenGrabber: final image size:" << rawImage.size()
@@ -398,12 +390,6 @@ void WaylandPlasmaScreenGrabber::fallbackToCaptureInteractive()
         }
 
         const QVariantMap result = reply.value();
-        auto format = result["format"].value<QImage::Format>();
-        const quint32 width = result.value("width").toUInt();
-        const quint32 height = result.value("height").toUInt();
-        const quint32 stride = result.value("stride").toUInt();
-        const qreal scale = result.contains("scale") ? result["scale"].toDouble() : 0.0;
-
         // Prefer the screen reported in the result; fall back to the screen under the
         // cursor, then the primary screen.
         if (result.contains("screen")) {
@@ -421,10 +407,7 @@ void WaylandPlasmaScreenGrabber::fallbackToCaptureInteractive()
         if (m_screen == nullptr)
             m_screen = QGuiApplication::primaryScreen();
 
-        m_readImageFuture = QtConcurrent::run([this, socketDescriptor, format, width, height, stride, scale] {
-            readPixmapFromSocket(socketDescriptor, format, width, height, stride, scale);
-            close(socketDescriptor);
-        });
+        startReading(socketDescriptor, result);
     });
     close(pipe[1]);
 }
