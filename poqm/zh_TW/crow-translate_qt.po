@@ -379,22 +379,22 @@ msgctxt "PluginManager|"
 msgid "crashed while starting"
 msgstr ""
 
-#: src/core/translationsession.cpp:447
+#: src/core/translationsession.cpp:451
 msgctxt "TranslationSession|"
 msgid "No OCR engine available"
 msgstr "沒有可用的 OCR 引擎"
 
-#: src/core/translationsession.cpp:448
+#: src/core/translationsession.cpp:452
 msgctxt "TranslationSession|"
 msgid "No text recognition plugin is installed."
 msgstr ""
 
-#: src/core/translationsession.cpp:460
+#: src/core/translationsession.cpp:464
 msgctxt "TesseractOcr|"
 msgid "OCR is not configured"
 msgstr "OCR 尚未設定"
 
-#: src/core/translationsession.cpp:461
+#: src/core/translationsession.cpp:465
 msgctxt "TesseractOcr|"
 msgid "Set up the OCR engine in the application settings"
 msgstr "請在應用程式設定裡先設定好 OCR 引擎"
@@ -832,8 +832,7 @@ msgctxt "WaylandGnomeScreenGrabber|"
 msgid "GNOME failed to take screenshot."
 msgstr "GNOME 螢幕截圖失敗。"
 
-#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:55
-#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:333
+#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:59
 #, qt-format
 msgctxt "WaylandPlasmaScreenGrabber|"
 msgid "Unable to create pipe: %1."
@@ -844,39 +843,48 @@ msgctxt "WaylandPlasmaScreenGrabber|"
 msgid "Unable to detect active screen for screenshot"
 msgstr "無法偵測作用中螢幕以進行螢幕截圖"
 
-#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:164
+#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:153
+#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:284
+msgctxt "WaylandPlasmaScreenGrabber|"
+msgid "Unable to determine target screen"
+msgstr "無法判斷目標螢幕"
+
+#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:200
 #, qt-format
 msgctxt "WaylandPlasmaScreenGrabber|"
 msgid "Unable to wait for socket readiness: %1."
 msgstr "無法等待 socket 就緒：%1。"
 
-#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:169
+#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:205
 msgctxt "WaylandPlasmaScreenGrabber|"
 msgid "Timeout reading from pipe."
 msgstr "從管道讀取逾時。"
 
-#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:176
+#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:212
 #, qt-format
 msgctxt "WaylandPlasmaScreenGrabber|"
 msgid "Unable to read data from socket: %1."
 msgstr "無法從 socket 讀取資料: %1"
 
-#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:275
+#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:218
+#, fuzzy
+#| msgctxt "SnippingArea|"
+#| msgid "Received an invalid image of screen %1."
 msgctxt "WaylandPlasmaScreenGrabber|"
-msgid "Unable to determine target screen"
-msgstr "無法判斷目標螢幕"
+msgid "Received invalid or incomplete screenshot data."
+msgstr "接收到一個螢幕 %1 的無效影像。"
 
-#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:297
+#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:318
 msgctxt "WaylandPlasmaScreenGrabber|"
 msgid "Failed to extract screen area from workspace"
 msgstr "從工作空間取得螢幕範圍失敗"
 
-#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:315
+#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:335
 msgctxt "WaylandPlasmaScreenGrabber|"
 msgid "Screenshot Permission Required"
 msgstr "需要螢幕截圖權限"
 
-#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:316
+#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:336
 msgctxt "WaylandPlasmaScreenGrabber|"
 msgid ""
 "Crow Translate needs permission to take screenshots. Please grant permission "
@@ -884,13 +892,6 @@ msgid ""
 msgstr ""
 "Crow Translate 需要進行螢幕截圖的權限。請從您的系統設定給予權限，或是使用互動"
 "式螢幕截圖模式。"
-
-#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:322
-msgctxt "WaylandPlasmaScreenGrabber|"
-msgid ""
-"Screenshot permission denied. Please grant permission in system settings or "
-"try interactive mode."
-msgstr "螢幕截圖權限已被拒絕。請從系統設定提供權限或是嘗試使用互動式模式。"
 
 #: src/ocr/screengrabbers/waylandportalscreengrabber.cpp:57
 msgctxt "WaylandPortalScreenGrabber|"
@@ -2885,7 +2886,7 @@ msgctxt "SettingsDialog|"
 msgid "Select OCR languages path"
 msgstr "選擇 OCR 語言路徑"
 
-#: src/settings/settingsdialog.cpp:1210
+#: src/settings/settingsdialog.cpp:1214
 msgctxt "SettingsDialog|"
 msgid "Back"
 msgstr "返回"
@@ -3969,6 +3970,12 @@ msgstr "回報問題…"
 msgctxt "TrayIcon|"
 msgid "Translation result"
 msgstr "翻譯結果"
+
+#~ msgctxt "WaylandPlasmaScreenGrabber|"
+#~ msgid ""
+#~ "Screenshot permission denied. Please grant permission in system settings "
+#~ "or try interactive mode."
+#~ msgstr "螢幕截圖權限已被拒絕。請從系統設定提供權限或是嘗試使用互動式模式。"
 
 #, fuzzy
 #~| msgctxt "Cli|"

@@ -383,7 +383,7 @@ msgctxt "PluginManager|"
 msgid "crashed while starting"
 msgstr ""
 
-#: src/core/translationsession.cpp:447
+#: src/core/translationsession.cpp:451
 #, fuzzy
 #| msgctxt "SettingsDialog|"
 #| msgid "No updates available."
@@ -391,17 +391,17 @@ msgctxt "TranslationSession|"
 msgid "No OCR engine available"
 msgstr "Päivityksiä ei ole saatavilla."
 
-#: src/core/translationsession.cpp:448
+#: src/core/translationsession.cpp:452
 msgctxt "TranslationSession|"
 msgid "No text recognition plugin is installed."
 msgstr ""
 
-#: src/core/translationsession.cpp:460
+#: src/core/translationsession.cpp:464
 msgctxt "TesseractOcr|"
 msgid "OCR is not configured"
 msgstr "Tekstintunnistusta ei ole asetettu"
 
-#: src/core/translationsession.cpp:461
+#: src/core/translationsession.cpp:465
 msgctxt "TesseractOcr|"
 msgid "Set up the OCR engine in the application settings"
 msgstr "Aseta tekstintunnistusmoottori sovellusasetuksissa"
@@ -841,8 +841,7 @@ msgctxt "WaylandGnomeScreenGrabber|"
 msgid "GNOME failed to take screenshot."
 msgstr "GNOME ei voinut ottaa kuvankaappausta."
 
-#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:55
-#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:333
+#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:59
 #, qt-format
 msgctxt "WaylandPlasmaScreenGrabber|"
 msgid "Unable to create pipe: %1."
@@ -853,39 +852,48 @@ msgctxt "WaylandPlasmaScreenGrabber|"
 msgid "Unable to detect active screen for screenshot"
 msgstr "Aktiivista näyttöä ei voida tunnistaa ruutukaappausta varten"
 
-#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:164
+#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:153
+#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:284
+msgctxt "WaylandPlasmaScreenGrabber|"
+msgid "Unable to determine target screen"
+msgstr "Kohdenäyttöä ei voida tunnistaa"
+
+#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:200
 #, qt-format
 msgctxt "WaylandPlasmaScreenGrabber|"
 msgid "Unable to wait for socket readiness: %1."
 msgstr "Ei voida odottaa liitännän valmiutta: %1."
 
-#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:169
+#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:205
 msgctxt "WaylandPlasmaScreenGrabber|"
 msgid "Timeout reading from pipe."
 msgstr "Aikakatkaisu luettaessa putkesta."
 
-#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:176
+#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:212
 #, qt-format
 msgctxt "WaylandPlasmaScreenGrabber|"
 msgid "Unable to read data from socket: %1."
 msgstr "Ei voida lukea tietoa liitännästä: %1."
 
-#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:275
+#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:218
+#, fuzzy
+#| msgctxt "SnippingArea|"
+#| msgid "Received an invalid image of screen %1."
 msgctxt "WaylandPlasmaScreenGrabber|"
-msgid "Unable to determine target screen"
-msgstr "Kohdenäyttöä ei voida tunnistaa"
+msgid "Received invalid or incomplete screenshot data."
+msgstr "Saatiin virheellinen kuva näytöstä %1."
 
-#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:297
+#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:318
 msgctxt "WaylandPlasmaScreenGrabber|"
 msgid "Failed to extract screen area from workspace"
 msgstr "Työtilasta ei saatu irrotettua näytön aluetta"
 
-#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:315
+#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:335
 msgctxt "WaylandPlasmaScreenGrabber|"
 msgid "Screenshot Permission Required"
 msgstr "Ruutukaappaukseen vaaditaan lupa"
 
-#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:316
+#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:336
 msgctxt "WaylandPlasmaScreenGrabber|"
 msgid ""
 "Crow Translate needs permission to take screenshots. Please grant permission "
@@ -893,15 +901,6 @@ msgid ""
 msgstr ""
 "Crow Translate vaatii ruutukaappausten ottamiseen luvan. Anna käyttöoikeus "
 "järjestelmän asetuksista tai käytä vuorovaikutteista ruutukaappaustilaa."
-
-#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:322
-msgctxt "WaylandPlasmaScreenGrabber|"
-msgid ""
-"Screenshot permission denied. Please grant permission in system settings or "
-"try interactive mode."
-msgstr ""
-"Lupaa ruutukaappaukseen ei annettu. Anna lupa järjestelmän asetuksista tai "
-"käytä vuorovaikutteista tilaa."
 
 #: src/ocr/screengrabbers/waylandportalscreengrabber.cpp:57
 msgctxt "WaylandPortalScreenGrabber|"
@@ -2910,7 +2909,7 @@ msgctxt "SettingsDialog|"
 msgid "Select OCR languages path"
 msgstr "Valitse tekstintunnistuskielten sijainti"
 
-#: src/settings/settingsdialog.cpp:1210
+#: src/settings/settingsdialog.cpp:1214
 msgctxt "SettingsDialog|"
 msgid "Back"
 msgstr "Takaisin"
@@ -4046,6 +4045,14 @@ msgstr "Ilmoita viasta…"
 msgctxt "TrayIcon|"
 msgid "Translation result"
 msgstr "Käännöstulos"
+
+#~ msgctxt "WaylandPlasmaScreenGrabber|"
+#~ msgid ""
+#~ "Screenshot permission denied. Please grant permission in system settings "
+#~ "or try interactive mode."
+#~ msgstr ""
+#~ "Lupaa ruutukaappaukseen ei annettu. Anna lupa järjestelmän asetuksista "
+#~ "tai käytä vuorovaikutteista tilaa."
 
 #~ msgctxt "Cli|"
 #~ msgid ""

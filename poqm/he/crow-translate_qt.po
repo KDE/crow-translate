@@ -360,22 +360,22 @@ msgctxt "PluginManager|"
 msgid "crashed while starting"
 msgstr "קרס עם העלייה"
 
-#: src/core/translationsession.cpp:447
+#: src/core/translationsession.cpp:451
 msgctxt "TranslationSession|"
 msgid "No OCR engine available"
 msgstr "אין מנגנון זיהוי תווים אופטי זמין"
 
-#: src/core/translationsession.cpp:448
+#: src/core/translationsession.cpp:452
 msgctxt "TranslationSession|"
 msgid "No text recognition plugin is installed."
 msgstr "לא מותקן תוסף זיהוי טקסט."
 
-#: src/core/translationsession.cpp:460
+#: src/core/translationsession.cpp:464
 msgctxt "TesseractOcr|"
 msgid "OCR is not configured"
 msgstr "לא מוגדר זיהוי תווים אופטי"
 
-#: src/core/translationsession.cpp:461
+#: src/core/translationsession.cpp:465
 msgctxt "TesseractOcr|"
 msgid "Set up the OCR engine in the application settings"
 msgstr "יש להגדיר מנוע זיהוי תווים אופטי בהגדרות היישום"
@@ -813,8 +813,7 @@ msgctxt "WaylandGnomeScreenGrabber|"
 msgid "GNOME failed to take screenshot."
 msgstr "GNOME לא הצליח לצלם את המסך."
 
-#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:55
-#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:333
+#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:59
 #, qt-format
 msgctxt "WaylandPlasmaScreenGrabber|"
 msgid "Unable to create pipe: %1."
@@ -825,39 +824,48 @@ msgctxt "WaylandPlasmaScreenGrabber|"
 msgid "Unable to detect active screen for screenshot"
 msgstr "לא ניתן לזהות את המסך הפעיל לצילום המסך"
 
-#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:164
+#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:153
+#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:284
+msgctxt "WaylandPlasmaScreenGrabber|"
+msgid "Unable to determine target screen"
+msgstr "לא ניתן לזהות את מסך היעד"
+
+#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:200
 #, qt-format
 msgctxt "WaylandPlasmaScreenGrabber|"
 msgid "Unable to wait for socket readiness: %1."
 msgstr "לא ניתן להמתין לסיום הכנות השקע: %1."
 
-#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:169
+#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:205
 msgctxt "WaylandPlasmaScreenGrabber|"
 msgid "Timeout reading from pipe."
 msgstr "תם זמן ההמתנה לקריאה משרשור."
 
-#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:176
+#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:212
 #, qt-format
 msgctxt "WaylandPlasmaScreenGrabber|"
 msgid "Unable to read data from socket: %1."
 msgstr "לא ניתן לקרוא נתונים מהשקע: %1."
 
-#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:275
+#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:218
+#, fuzzy
+#| msgctxt "SnippingArea|"
+#| msgid "Received an invalid image of screen %1."
 msgctxt "WaylandPlasmaScreenGrabber|"
-msgid "Unable to determine target screen"
-msgstr "לא ניתן לזהות את מסך היעד"
+msgid "Received invalid or incomplete screenshot data."
+msgstr "התקבלה תמונה שגויה של המסך %1."
 
-#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:297
+#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:318
 msgctxt "WaylandPlasmaScreenGrabber|"
 msgid "Failed to extract screen area from workspace"
 msgstr "חילוץ אזור המסך מסביבת העבודה נכשל"
 
-#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:315
+#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:335
 msgctxt "WaylandPlasmaScreenGrabber|"
 msgid "Screenshot Permission Required"
 msgstr "צריך הרשאות לצלם את המסך"
 
-#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:316
+#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:336
 msgctxt "WaylandPlasmaScreenGrabber|"
 msgid ""
 "Crow Translate needs permission to take screenshots. Please grant permission "
@@ -865,15 +873,6 @@ msgid ""
 msgstr ""
 "Crow Translate צריך הרשאות כדי לצלם את המסך. נא להעניק לו הרשאות בהגדרות "
 "המערכת או להשתמש במצב האינטראקטיבי לצילום המסך."
-
-#: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:322
-msgctxt "WaylandPlasmaScreenGrabber|"
-msgid ""
-"Screenshot permission denied. Please grant permission in system settings or "
-"try interactive mode."
-msgstr ""
-"הרשאת צילום המסך נדחתה. נא להעניק הרשאה בהגדרות המערכת או לנסות את המצב "
-"האינטראקטיבי."
 
 #: src/ocr/screengrabbers/waylandportalscreengrabber.cpp:57
 msgctxt "WaylandPortalScreenGrabber|"
@@ -2854,7 +2853,7 @@ msgctxt "SettingsDialog|"
 msgid "Select OCR languages path"
 msgstr "נא לבחור נתיב שפות לזיהוי תווים אופטי"
 
-#: src/settings/settingsdialog.cpp:1210
+#: src/settings/settingsdialog.cpp:1214
 msgctxt "SettingsDialog|"
 msgid "Back"
 msgstr "חזרה"
@@ -3953,6 +3952,14 @@ msgstr "דיווח על תקלה…"
 msgctxt "TrayIcon|"
 msgid "Translation result"
 msgstr "תוצאת תרגום"
+
+#~ msgctxt "WaylandPlasmaScreenGrabber|"
+#~ msgid ""
+#~ "Screenshot permission denied. Please grant permission in system settings "
+#~ "or try interactive mode."
+#~ msgstr ""
+#~ "הרשאת צילום המסך נדחתה. נא להעניק הרשאה בהגדרות המערכת או לנסות את המצב "
+#~ "האינטראקטיבי."
 
 #~ msgctxt "Cli|"
 #~ msgid ""
