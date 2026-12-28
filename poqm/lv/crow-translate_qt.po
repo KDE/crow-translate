@@ -1,11 +1,13 @@
 # SPDX-FileCopyrightText: 2024 jurassic6
 # SPDX-License-Identifier: GPL-3.0-or-later
 # SPDX-FileCopyrightText: 2025 Toms Trasūns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2025-11-03 12:14+0200\n"
-"Last-Translator: Toms Trasūns <toms.trasuns@posteo.net>\n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: 2026-12-27 16:52+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -13,23 +15,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : "
 "2);\n"
+"X-Generator: Poedit 3.10\n"
 "X-Language: lv\n"
-"X-Source-Language: en\n"
 "X-Qt-Contexts: true\n"
-"X-Generator: Lokalize 25.08.2\n"
+"X-Source-Language: en\n"
 
 #: src/cli.cpp:114
-#, fuzzy
-#| msgctxt "MozhiTranslationProvider|"
-#| msgid "translation options:"
 msgctxt "Cli|"
 msgid "translation options:"
 msgstr "tulkošanas opcijas:"
 
 #: src/cli.cpp:123
-#, fuzzy
-#| msgctxt "MozhiTranslationProvider|"
-#| msgid "examples:"
 msgctxt "Cli|"
 msgid "examples:"
 msgstr "piemēri:"
@@ -45,8 +41,7 @@ msgid ""
 "Specify the source language (by default, engine will try to determine the "
 "language on its own)."
 msgstr ""
-"Norādiet avota valodu (pēc noklusējuma programma mēģinās pati noteikt "
-"valodu)."
+"Norādiet avota valodu (pēc noklusējuma dzinējs mēģinās pats noteikt valodu)."
 
 #: src/cli.cpp:162
 msgctxt "Cli|"
@@ -54,22 +49,18 @@ msgid ""
 "Specify the translation language(s), split by '+' (by default, the system "
 "language is used)."
 msgstr ""
-"Norādiet tulkošanas valodu(-as), kas atdalītas ar '+' (pēc noklusējuma tiek "
+"Norādiet tulkošanas valodu(-as), atdalot ar „+“ (pēc noklusējuma tiek "
 "lietota sistēmas valoda)."
 
 #: src/cli.cpp:167
-#, fuzzy
-#| msgctxt "Cli|"
-#| msgid ""
-#| "Specify the translator engine ('google', 'yandex', 'bing', "
-#| "'libretranslate' or 'lingva'), Google is used by default."
 msgctxt "Cli|"
 msgid ""
 "Specify the translator engine ('google', 'yandex', 'bing', 'deepl', "
 "'libretranslate', 'mymemory' or 'reverso'), Google is used by default."
 msgstr ""
-"Norādiet tulkotāja programmu („google“, „yandex“, „bing“, „libretranslate“ "
-"vai „lingva“), pēc noklusējuma tiek lietots „Google“."
+"Norādiet tulkotāja dzini („google“, „yandex“, „bing“, „deepl“, "
+"„libretranslate“, „mymemory“ vai „reverso“), pēc noklusējuma tiek lietots "
+"„Google“."
 
 #: src/cli.cpp:171
 msgctxt "Cli|"
@@ -78,36 +69,27 @@ msgid ""
 "by default."
 msgstr ""
 "Norādiet „Mozhi“ instances URL. Pēc noklusējuma tiks lietots instances URL "
-"no programmas iestatījumiem."
+"no lietotnes iestatījumiem."
 
 #: src/cli.cpp:175
-#, fuzzy, qt-format
-#| msgctxt "Cli|"
-#| msgid ""
-#| "Specify translation provider ('copy' or 'mozhi'). Provider from app "
-#| "settings will be used by default."
+#, qt-format
 msgctxt "Cli|"
 msgid ""
 "Specify translation provider (%1). Provider from app settings will be used "
 "by default."
 msgstr ""
-"Norādiet tulkojuma pakalpojumu sniedzēju („copy“ vai „mozhi“). Pēc "
-"noklusējuma tiks lietots iestatījumos norādītais pakalpojumu sniedzējs."
+"Norādiet tulkošanas pakalpojumu sniedzēju (%1). Pēc noklusējuma tiks lietots "
+"lietotnes iestatījumos norādītais pakalpojumu sniedzējs."
 
 #: src/cli.cpp:182
-#, fuzzy, qt-format
-#| msgctxt "Cli|"
-#| msgid ""
-#| "Specify TTS provider ('none', 'mozhi', 'qt', or 'piper'). Provider from "
-#| "app settings will be used by default."
+#, qt-format
 msgctxt "Cli|"
 msgid ""
 "Specify TTS provider (%1). Provider from app settings will be used by "
 "default."
 msgstr ""
-"Norādiet TTS pakalpojumu sniedzēju („none“, „mozhi“, „qt“ vai „piper“). Pēc "
-"noklusējuma tika lietots programmas iestatījumos norādītais pakalpojumu "
-"sniedzējs."
+"Norādiet TTS pakalpojumu sniedzēju (%1). Pēc noklusējuma tiks lietots "
+"lietotnes iestatījumos norādītais pakalpojumu sniedzējs."
 
 #: src/cli.cpp:185
 msgctxt "Cli|"
@@ -134,12 +116,12 @@ msgstr "Avota tekstam pievienot „stdin“ datus."
 #: src/cli.cpp:190
 msgctxt "Cli|"
 msgid "Read source text from an image using the configured OCR engine."
-msgstr ""
+msgstr "Nolasīt avota tekstu no attēla, izmantojot konfigurēto OCR dzini."
 
 #: src/cli.cpp:191
 msgctxt "Cli|"
 msgid "path"
-msgstr ""
+msgstr "ceļš"
 
 #: src/cli.cpp:193
 #, qt-format
@@ -163,18 +145,20 @@ msgid ""
 "Which frontend to run ('gui' or 'cli'). Defaults to 'cli' whenever any "
 "argument is given."
 msgstr ""
+"Kuru saskarni palaist („gui“ vai „cli“). Ja ir norādīts kāds arguments, pēc "
+"noklusējuma tiek lietots „cli“."
 
 #: src/cli.cpp:202
 msgctxt "Cli|"
 msgid "frontend"
-msgstr ""
+msgstr "saskarne"
 
 #: src/cli.cpp:206
 msgctxt "Cli|"
 msgid ""
 "Application that allows to translate and speak text using various providers"
 msgstr ""
-"Programma, kas ļauj tulkot un izrunāt tekstu, izmantojot dažādus pakalpojumu "
+"Lietotne, kas ļauj tulkot un izrunāt tekstu, izmantojot dažādus pakalpojumu "
 "sniedzējus"
 
 #: src/cli.cpp:207
@@ -192,12 +176,10 @@ msgid "Error: For --%1 you must specify --%2 and/or --%3 options"
 msgstr "Kļūda: „--%1“ ir jānorāda „--%2“ un/vai „--%3“ opcijas"
 
 #: src/cli.cpp:263
-#, fuzzy, qt-format
-#| msgctxt "Cli|"
-#| msgid "Error: Unknown engine"
+#, qt-format
 msgctxt "Cli|"
 msgid "Error: Unknown engine '%1'"
-msgstr "Kļūda: nezināma programma"
+msgstr "Kļūda: nezināms dzinis „%1“"
 
 #: src/cli.cpp:275
 #, qt-format
@@ -215,7 +197,7 @@ msgstr "Kļūda: nezināms avota valodas kods „%1“"
 #, qt-format
 msgctxt "Cli|"
 msgid "Error: Unknown translation language code '%1'"
-msgstr "Kļūda nezināms tulkojuma valodas kods „%1“"
+msgstr "Kļūda: nezināms tulkojuma valodas kods „%1“"
 
 #: src/cli.cpp:349
 msgctxt "Cli|"
@@ -226,7 +208,7 @@ msgstr "Kļūda: nav teksta tulkošanai"
 #, qt-format
 msgctxt "Cli|"
 msgid "Error: --%1 cannot be combined with text arguments"
-msgstr ""
+msgstr "Kļūda: „--%1“ nevar apvienot ar teksta argumentiem"
 
 #: src/cli.cpp:359
 msgctxt "Cli|"
@@ -240,43 +222,37 @@ msgid "Error: Unknown TTS provider '%1'"
 msgstr "Kļūda: nezināms TTS pakalpojumu sniedzējs „%1“"
 
 #: src/cli.cpp:452
-#, fuzzy, qt-format
-#| msgctxt "Cli|"
-#| msgid "Error: Unable to open file: %1"
+#, qt-format
 msgctxt "Cli|"
 msgid "Error: Unable to read image '%1'"
-msgstr "Kļūda: nevar atvērt datni: %1"
+msgstr "Kļūda: nevar nolasīt attēlu „%1“"
 
 #: src/cli.cpp:462
-#, fuzzy, qt-format
-#| msgctxt "Ocr|"
-#| msgid "Unable to initialize Tesseract with %1"
+#, qt-format
 msgctxt "Cli|"
 msgid "Error: Unable to initialize Tesseract with %1"
-msgstr "Nevar inicializēt „Tesseract“ ar „%1“"
+msgstr "Kļūda: nevar inicializēt „Tesseract“ ar „%1“"
 
 #: src/cli.cpp:485
 msgctxt "Cli|"
 msgid "Error: No OCR engine is available"
-msgstr ""
+msgstr "Kļūda: nav pieejams neviens OCR dzinis"
 
 #: src/cli.cpp:493
 msgctxt "Cli|"
 msgid "Error: No text was recognized in the image"
-msgstr ""
+msgstr "Kļūda: attēlā netika atpazīts teksts"
 
 #: src/cli.cpp:501
-#, fuzzy, qt-format
-#| msgctxt "Cli|"
-#| msgid "Error: TTS failed"
+#, qt-format
 msgctxt "Cli|"
 msgid "Error: Recognition failed: %1"
-msgstr "Kļūda: TTS nenostrādāja"
+msgstr "Kļūda: atpazīšana neizdevās: %1"
 
 #: src/cli.cpp:506
 msgctxt "Cli|"
 msgid "Error: Recognition was cancelled"
-msgstr ""
+msgstr "Kļūda: atpazīšana tika atcelta"
 
 #: src/cli.cpp:524 src/cli.cpp:581
 #, qt-format
@@ -292,52 +268,44 @@ msgstr "Notikusi tulkošanas kļūda"
 #: src/cli.cpp:652
 msgctxt "Cli|"
 msgid "Unknown error"
-msgstr ""
+msgstr "Nezināma kļūda"
 
 #: src/cli.cpp:653
-#, fuzzy, qt-format
-#| msgctxt "Cli|"
-#| msgid "Error: TTS failed"
+#, qt-format
 msgctxt "Cli|"
 msgid "Error: TTS failed: %1"
-msgstr "Kļūda: TTS nenostrādāja"
+msgstr "Kļūda: TTS neizdevās: %1"
 
 #: src/cli.cpp:759
 msgctxt "Cli|"
 msgid "no provider was created"
-msgstr ""
+msgstr "netika izveidots neviens pakalpojumu sniedzējs"
 
 #: src/cli.cpp:784
 msgctxt "Cli|"
 msgid "the engine failed to start"
-msgstr ""
+msgstr "dzinim neizdevās palaisties"
 
 #: src/cli.cpp:789
 msgctxt "Cli|"
 msgid "the selected provider has no voices available"
-msgstr ""
+msgstr "izvēlētajam pakalpojumu sniedzējam nav pieejamu balsu"
 
 #: src/cli.cpp:847
 #, qt-format
 msgctxt "Cli|"
 msgid "Error: text-to-speech is unavailable: %1"
-msgstr ""
+msgstr "Kļūda: teksta izrunāšana nav pieejama: %1"
 
 #: src/cli.cpp:868
-#, fuzzy
-#| msgctxt "LanguagesDialog|"
-#| msgid "Current languages:"
 msgctxt "Cli|"
 msgid "Source languages:"
-msgstr "Pašreizējās valodas:"
+msgstr "Avota valodas:"
 
 #: src/cli.cpp:871
-#, fuzzy
-#| msgctxt "SettingsDialog|"
-#| msgid "Primary translation language:"
 msgctxt "Cli|"
 msgid "Translation languages:"
-msgstr "Galvenā tulkošanas valoda:"
+msgstr "Tulkojuma valodas:"
 
 #: src/cli.cpp:939
 #, qt-format
@@ -370,7 +338,7 @@ msgstr "Kopēt"
 #: src/core/pluginmanager.cpp:206
 msgctxt "PluginManager|"
 msgid "Hands the text back unchanged. Always available."
-msgstr ""
+msgstr "Atdod tekstu atpakaļ nemainītu. Vienmēr pieejams."
 
 #: src/core/pluginmanager.cpp:212
 msgctxt "SettingsDialog|"
@@ -380,77 +348,65 @@ msgstr "Nav"
 #: src/core/pluginmanager.cpp:213
 msgctxt "PluginManager|"
 msgid "Says nothing. Always available."
-msgstr ""
+msgstr "Neko neizrunā. Vienmēr pieejams."
 
 #: src/core/pluginmanager.cpp:456
-#, fuzzy
-#| msgctxt "SettingsDialog|"
-#| msgid "Update available!"
 msgctxt "PluginManager|"
 msgid "Backend unavailable"
-msgstr "Pieejams atjauninājums!"
+msgstr "Aizmugursistēma nav pieejama"
 
 #: src/core/pluginmanager.cpp:457
 #, qt-format
 msgctxt "PluginManager|"
 msgid ""
 "The backend \"%1\" could not be used (%2). Falling back to the built-in one."
-msgstr ""
+msgstr "Aizmugursistēmu „%1“ nevarēja izmantot (%2). Tiek lietota iebūvētā."
 
 #: src/core/pluginmanager.cpp:468 src/core/pluginmanager.cpp:495
 msgctxt "PluginManager|"
 msgid "not installed"
-msgstr ""
+msgstr "nav instalēta"
 
 #: src/core/pluginmanager.cpp:476 src/core/pluginmanager.cpp:503
 msgctxt "PluginManager|"
 msgid "built nothing"
-msgstr ""
+msgstr "neko neizveidoja"
 
 #: src/core/pluginmanager.cpp:484 src/core/pluginmanager.cpp:508
 #: src/core/pluginmanager.cpp:531
 msgctxt "PluginManager|"
 msgid "crashed while starting"
-msgstr ""
+msgstr "avarēja palaišanas laikā"
 
 #: src/core/translationsession.cpp:451
-#, fuzzy
-#| msgctxt "SettingsDialog|"
-#| msgid "No updates available."
 msgctxt "TranslationSession|"
 msgid "No OCR engine available"
-msgstr "Nav pieejami atjauninājumi."
+msgstr "Nav pieejams neviens OCR dzinis"
 
 #: src/core/translationsession.cpp:452
 msgctxt "TranslationSession|"
 msgid "No text recognition plugin is installed."
-msgstr ""
+msgstr "Nav instalēts neviens teksta atpazīšanas spraudnis."
 
 #: src/core/translationsession.cpp:464
 msgctxt "TesseractOcr|"
 msgid "OCR is not configured"
-msgstr ""
+msgstr "OCR nav konfigurēta"
 
 #: src/core/translationsession.cpp:465
-#, fuzzy
-#| msgctxt "Ocr|"
-#| msgid "You should set at least one OCR language in the application settings"
 msgctxt "TesseractOcr|"
 msgid "Set up the OCR engine in the application settings"
-msgstr "Programmas iestatījumos ir jānorāda vismaz viena OCR valoda"
+msgstr "Iestatiet OCR dzini lietotnes iestatījumos"
 
 #: src/frontend/frontendregistry.cpp:23
-#, fuzzy
-#| msgctxt "SettingsDialog|"
-#| msgid "Main window"
 msgctxt "FrontendRegistry|"
 msgid "Graphical window"
-msgstr "Galvenais logs"
+msgstr "Grafisks logs"
 
 #: src/frontend/frontendregistry.cpp:24
 msgctxt "FrontendRegistry|"
 msgid "Command line"
-msgstr ""
+msgstr "Komandrinda"
 
 #: src/frontend/guifrontend.cpp:45
 #, qt-format
@@ -462,20 +418,14 @@ msgstr "Nevar reģistrēt „%1“ nepieciešamo „D-Bus“ objektu"
 #, qt-format
 msgctxt "D-Bus|"
 msgid "D-Bus service %1 is already registered by another application"
-msgstr "„D-Bus“ pakalpojums „%1“ jau ir reģistrēts citā programmā"
+msgstr "„D-Bus“ pakalpojums „%1“ jau ir reģistrēts citā lietotnē"
 
 #: src/gui/translationhtmlformatter.cpp:33
-#, fuzzy
-#| msgctxt "MozhiTranslationProvider|"
-#| msgid "translation options:"
 msgctxt "TranslationHtmlFormatter|"
 msgid "translation options:"
 msgstr "tulkošanas opcijas:"
 
 #: src/gui/translationhtmlformatter.cpp:47
-#, fuzzy
-#| msgctxt "MozhiTranslationProvider|"
-#| msgid "examples:"
 msgctxt "TranslationHtmlFormatter|"
 msgid "examples:"
 msgstr "piemēri:"
@@ -546,44 +496,29 @@ msgid "Edit languages"
 msgstr "Labot valodas"
 
 #: src/languagesdialog.ui:24
-#, fuzzy
-#| msgctxt "LanguagesDialog|"
-#| msgid "Current languages:"
 msgctxt "LanguagesDialog|"
 msgid "Add to current languages"
-msgstr "Pašreizējās valodas:"
+msgstr "Pievienot pašreizējām valodām"
 
 #: src/languagesdialog.ui:38
-#, fuzzy
-#| msgctxt "SettingsDialog|"
-#| msgid "Force source language detection"
 msgctxt "LanguagesDialog|"
 msgid "Move language down"
-msgstr "Piespiedu avota valodas noteikšana"
+msgstr "Pārvietot valodu uz leju"
 
 #: src/languagesdialog.ui:55
-#, fuzzy
-#| msgctxt "LanguagesDialog|"
-#| msgid "Current languages:"
 msgctxt "LanguagesDialog|"
 msgid "Remove from current languages"
-msgstr "Pašreizējās valodas:"
+msgstr "Noņemt no pašreizējām valodām"
 
 #: src/languagesdialog.ui:69
-#, fuzzy
-#| msgctxt "MainWindow|"
-#| msgid "Swap languages"
 msgctxt "LanguagesDialog|"
 msgid "Search languages"
-msgstr "Mainīt vietām valodas"
+msgstr "Meklēt valodas"
 
 #: src/languagesdialog.ui:79
-#, fuzzy
-#| msgctxt "LanguagesDialog|"
-#| msgid "Available languages:"
 msgctxt "LanguagesDialog|"
 msgid "Move language up"
-msgstr "Pieejamās valodas:"
+msgstr "Pārvietot valodu uz augšu"
 
 #: src/languagesdialog.ui:109
 msgctxt "LanguagesDialog|"
@@ -598,36 +533,27 @@ msgstr "Pašreizējās valodas:"
 #: src/llm/knownendpoints.cpp:31
 msgctxt "AppSettings|"
 msgid "OpenAI-compatible (custom)"
-msgstr ""
+msgstr "Ar OpenAI saderīgs (pielāgots)"
 
 #: src/main.cpp:34
-#, fuzzy, qt-format
-#| msgctxt "Cli|"
-#| msgid "Error: Unknown engine"
+#, qt-format
 msgctxt "main|"
 msgid "Error: Unknown frontend '%1'"
-msgstr "Kļūda: nezināma programma"
+msgstr "Kļūda: nezināma saskarne „%1“"
 
 #: src/main.cpp:42
-#, fuzzy, qt-format
-#| msgctxt "UpdaterDialog|"
-#| msgid "Available version:"
+#, qt-format
 msgctxt "main|"
 msgid "Available frontends: %1"
-msgstr "Pieejamā versija:"
+msgstr "Pieejamās saskarnes: %1"
 
 #: src/mainwindow.cpp:189
-#, fuzzy
-#| msgctxt "Ocr|"
-#| msgid "Unable to set OCR languages"
 msgctxt "TesseractOcr|"
 msgid "Unable to set OCR languages"
 msgstr "Nevar iestatīt OCR valodas"
 
 #: src/mainwindow.cpp:190
-#, fuzzy, qt-format
-#| msgctxt "Ocr|"
-#| msgid "Unable to initialize Tesseract with %1"
+#, qt-format
 msgctxt "TesseractOcr|"
 msgid "Unable to initialize Tesseract with %1"
 msgstr "Nevar inicializēt „Tesseract“ ar „%1“"
@@ -640,18 +566,18 @@ msgstr "OCR"
 #: src/mainwindow.cpp:468
 msgctxt "QApplication|"
 msgid "OCR image negated"
-msgstr "OCR attēls noliegts"
+msgstr "OCR attēls invertēts"
 
 #: src/mainwindow.cpp:468
 msgctxt "QApplication|"
 msgid "OCR image is normal"
-msgstr "OCR attēls ir normāls"
+msgstr "OCR attēls ir parasts"
 
 #: src/mainwindow.cpp:976
 #, qt-format
 msgctxt "MainWindow|"
 msgid "This application uses %1 to provide translations."
-msgstr "Šī programma tulkošanai izmanto „%1“"
+msgstr "Šī lietotne tulkošanai izmanto „%1“."
 
 #: src/mainwindow.cpp:977
 #, qt-format
@@ -705,9 +631,7 @@ msgstr ""
 "Pārbaudiet TTS iestatījumus vai mēģiniet citu balsi/valodas paveidu."
 
 #: src/mainwindow.cpp:1188 src/mainwindow.cpp:1200
-#, fuzzy, qt-format
-#| msgctxt "Cli|"
-#| msgid "Error: %1"
+#, qt-format
 msgctxt "MainWindow|"
 msgid "Error: %1"
 msgstr "Kļūda: %1"
@@ -716,13 +640,13 @@ msgstr "Kļūda: %1"
 #, qt-format
 msgctxt "MainWindow|"
 msgid "Image too large (%1 MP). Max %2 MP."
-msgstr ""
+msgstr "Attēls ir pārāk liels (%1 MP). Maksimums ir %2 MP."
 
 #: src/mainwindow.cpp:2170
 #, qt-format
 msgctxt "MainWindow|"
 msgid "OCR failed: %1"
-msgstr ""
+msgstr "OCR neizdevās: %1"
 
 #: src/mainwindow.cpp:2204 src/mainwindow.cpp:2261
 #, qt-format
@@ -731,20 +655,20 @@ msgid ""
 "Cannot open image:\n"
 "%1"
 msgstr ""
+"Nevar atvērt attēlu:\n"
+"%1"
 
 #: src/mainwindow.cpp:2252 src/mainwindow.cpp:2261
 msgctxt "MainWindow|"
 msgid "Open image"
-msgstr ""
+msgstr "Atvērt attēlu"
 
 #: src/mainwindow.cpp:2254
-#, fuzzy
-#| msgctxt "SettingsDialog|"
-#| msgid "Images (*.png *.ico *.svg *.jpg);;All files()"
 msgctxt "MainWindow|"
 msgid ""
 "Images (*.png *.jpg *.jpeg *.bmp *.gif *.webp *.tif *.tiff);;All files (*)"
-msgstr "Attēli (*.png *.ico *.svg *.jpg);;Visas datnes()"
+msgstr ""
+"Attēli (*.png *.jpg *.jpeg *.bmp *.gif *.webp *.tif *.tiff);;Visas datnes (*)"
 
 #: src/mainwindow.ui:14
 msgctxt "MainWindow|"
@@ -774,12 +698,12 @@ msgstr "Atcelt"
 #: src/mainwindow.ui:96 src/mainwindow.ui:99
 msgctxt "MainWindow|"
 msgid "Start/pause saying the source text aloud"
-msgstr ""
+msgstr "Sākt/pauzēt avota teksta izrunāšanu"
 
 #: src/mainwindow.ui:147 src/mainwindow.ui:150
 msgctxt "MainWindow|"
 msgid "Stop saying the source text aloud"
-msgstr ""
+msgstr "Apturēt avota teksta izrunāšanu"
 
 #: src/mainwindow.ui:160 src/mainwindow.ui:163
 msgctxt "MainWindow|"
@@ -787,12 +711,9 @@ msgid "Copy source text to the clipboard"
 msgstr "Kopēt avota tekstu starpliktuvē"
 
 #: src/mainwindow.ui:173 src/mainwindow.ui:176
-#, fuzzy
-#| msgctxt "ShortcutsModel|"
-#| msgid "Recognize text in screen area"
 msgctxt "MainWindow|"
 msgid "Recognize text in an image file"
-msgstr "Atpazīt tekstu ekrāna apgabalā"
+msgstr "Atpazīt tekstu attēla datnē"
 
 #: src/mainwindow.ui:186 src/mainwindow.ui:189
 msgctxt "MainWindow|"
@@ -818,12 +739,12 @@ msgstr "Tulkošana"
 #: src/mainwindow.ui:256 src/mainwindow.ui:259
 msgctxt "MainWindow|"
 msgid "Start/pause saying the translated text aloud"
-msgstr ""
+msgstr "Sākt/pauzēt tulkotā teksta izrunāšanu"
 
 #: src/mainwindow.ui:307 src/mainwindow.ui:310
 msgctxt "MainWindow|"
 msgid "Stop saying the translated text aloud"
-msgstr ""
+msgstr "Apturēt tulkotā teksta izrunāšanu"
 
 #: src/mainwindow.ui:400 src/mainwindow.ui:403
 msgctxt "MainWindow|"
@@ -843,80 +764,62 @@ msgstr "Tulkot ekrāna apgabalu ar aizkavi"
 #: src/mainwindow.ui:439 src/mainwindow.ui:442
 msgctxt "MainWindow|"
 msgid "Application settings"
-msgstr "Programmas iestatījumi"
+msgstr "Lietotnes iestatījumi"
 
 #: src/modulestatus.cpp:272
 msgctxt "ModuleStatus|"
 msgid "Waiting for capture"
-msgstr ""
+msgstr "Gaida uzņemšanu"
 
 #: src/modulestatus.cpp:274
-#, fuzzy
-#| msgctxt "SettingsDialog|"
-#| msgid "Select icon"
 msgctxt "ModuleStatus|"
 msgid "Select a region"
-msgstr "Izvēlēties ikonu"
+msgstr "Atlasiet apgabalu"
 
 #: src/modulestatus.cpp:276
 msgctxt "ModuleStatus|"
 msgid "Recognizing text"
-msgstr ""
+msgstr "Atpazīst tekstu"
 
 #: src/modulestatus.cpp:278
-#, fuzzy
-#| msgctxt "MainWindow|"
-#| msgid "Translation"
 msgctxt "ModuleStatus|"
 msgid "Translating"
-msgstr "Tulkošana"
+msgstr "Tulko"
 
 #: src/modulestatus.cpp:280
-#, fuzzy
-#| msgctxt "MainWindow|"
-#| msgid "Unable to detect language"
 msgctxt "ModuleStatus|"
 msgid "Detecting language"
-msgstr "Nevar noteikt valodu"
+msgstr "Nosaka valodu"
 
 #: src/modulestatus.cpp:282
 msgctxt "ModuleStatus|"
 msgid "Preparing speech"
-msgstr ""
+msgstr "Sagatavo runu"
 
 #: src/modulestatus.cpp:284
-#, fuzzy
-#| msgctxt "ShortcutsModel|"
-#| msgid "Stop text speaking"
 msgctxt "ModuleStatus|"
 msgid "Speaking"
-msgstr "Pārtraukt teksta izrunāšanu"
+msgstr "Izrunā"
 
 #: src/modulestatus.cpp:286
-#, fuzzy
-#| msgctxt "SettingsDialog|"
-#| msgid "Capture delay:"
 msgctxt "ModuleStatus|"
 msgid "Capture failed"
-msgstr "Uzņemšanas aizkave:"
+msgstr "Uzņemšana neizdevās"
 
 #: src/modulestatus.cpp:288
 msgctxt "ModuleStatus|"
 msgid "OCR failed"
-msgstr ""
+msgstr "OCR neizdevās"
 
 #: src/modulestatus.cpp:290
-#, fuzzy
-#| msgctxt "SettingsDialog|"
-#| msgid "Translation backend:"
 msgctxt "ModuleStatus|"
 msgid "Translation failed"
-msgstr "Tulkošanas aizmugursistēma:"
+msgstr "Tulkošana neizdevās"
 
 #: src/modulestatus.cpp:292
 msgctxt "ModuleStatus|"
 msgid "Speech error"
-msgstr ""
+msgstr "Runas kļūda"
 
 #: src/ocr/screengrabbers/abstractscreengrabber.cpp:46
 #: src/ocr/screengrabbers/abstractscreengrabber.cpp:47
@@ -964,12 +867,9 @@ msgid "Unable to read data from socket: %1."
 msgstr "Nevar nolasīt datus no ligzdas: %1."
 
 #: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:218
-#, fuzzy
-#| msgctxt "SnippingArea|"
-#| msgid "Received an invalid image of screen %1."
 msgctxt "WaylandPlasmaScreenGrabber|"
 msgid "Received invalid or incomplete screenshot data."
-msgstr "Saņemts nederīgs ekrāna „%1“ attēls."
+msgstr "Saņemti nederīgi vai nepilnīgi ekrānattēla dati."
 
 #: src/ocr/screengrabbers/waylandplasmascreengrabber.cpp:318
 msgctxt "WaylandPlasmaScreenGrabber|"
@@ -998,7 +898,7 @@ msgstr "Nav iespējams parakstīties uz „xdg-desktop-portal“ atbildi."
 #: src/ocr/screengrabbers/waylandportalscreengrabber.cpp:77
 msgctxt "WaylandPortalScreenGrabber|"
 msgid "Received an empty path from xdg-desktop-portal."
-msgstr "No „xdg-desktop-portal“ ir saņemts tukšs ceļš ."
+msgstr "No „xdg-desktop-portal“ ir saņemts tukšs ceļš."
 
 #: src/ocr/snippingarea.cpp:91
 msgctxt "SnippingArea|"
@@ -1018,7 +918,7 @@ msgid ""
 "or press Esc to quit"
 msgstr ""
 "Zīmējiet atlases zonu, klikšķinot un velkot,\n"
-"vai nospiediet „Esc“ taustiņu, lai to pārtrauktu."
+"vai nospiediet „Esc“ taustiņu, lai to pārtrauktu"
 
 #: src/ocr/snippingarea.cpp:896
 msgctxt "SnippingArea|"
@@ -1093,7 +993,7 @@ msgstr "Bultu taustiņi + „Alt“"
 #: src/ocr/snippingarea.cpp:910
 msgctxt "SnippingArea|"
 msgid "+ Shift: Resize in 1 pixel steps"
-msgstr "+ „Shift“: mainīt izmēru ar viena pikseļa"
+msgstr "+ „Shift“: mainīt izmēru pa vienam pikselim"
 
 #: src/ocr/snippingarea.cpp:912
 msgctxt "SnippingArea|"
@@ -1133,7 +1033,7 @@ msgstr ""
 #, qt-format
 msgctxt "OnlineTranslator|"
 msgid "Language detection is not supported for %1"
-msgstr "„%1“ neatbalsta programmas noteikto valodu"
+msgstr "„%1“ neatbalsta valodas noteikšanu"
 
 #: src/onlinetranslator.cpp:336
 msgctxt "OnlineTranslator|"
@@ -1519,7 +1419,7 @@ msgstr "Gudžaratu"
 #: src/onlinetranslator.cpp:688
 msgctxt "OnlineTranslator|"
 msgid "Haitian Creole"
-msgstr "Heitiešu kreolu"
+msgstr "Haitiešu kreolu"
 
 #: src/onlinetranslator.cpp:690
 msgctxt "OnlineTranslator|"
@@ -2024,7 +1924,7 @@ msgstr "Spāņu"
 #: src/onlinetranslator.cpp:890
 msgctxt "OnlineTranslator|"
 msgid "Sranan Tongo"
-msgstr "Srnantongo"
+msgstr "Sranantongo"
 
 #: src/onlinetranslator.cpp:892
 msgctxt "OnlineTranslator|"
@@ -2199,7 +2099,7 @@ msgstr "Volofu"
 #: src/onlinetranslator.cpp:960
 msgctxt "OnlineTranslator|"
 msgid "Xhosa"
-msgstr "Isiķhosa"
+msgstr "Khosu"
 
 #: src/onlinetranslator.cpp:962
 msgctxt "OnlineTranslator|"
@@ -2235,7 +2135,7 @@ msgstr "Instances kļūda: %1"
 #: src/onlinetranslator.cpp:1356
 msgctxt "OnlineTranslator|"
 msgid "Empty response"
-msgstr ""
+msgstr "Tukša atbilde"
 
 #: src/onlinetranslator.cpp:1367 src/onlinetranslator.cpp:1383
 msgctxt "OnlineTranslator|"
@@ -2249,6 +2149,9 @@ msgid ""
 "reasoning instead. Turn on \"Disable reasoning\" for this provider, or pick "
 "a model with a larger context."
 msgstr ""
+"Modelim beidzās marķieri, pirms tas kaut ko pārrakstīja, jo tie tika "
+"iztērēti spriešanai. Šim pakalpojumu sniedzējam ieslēdziet „Atspējot "
+"spriešanu“ vai izvēlieties modeli ar lielāku kontekstu."
 
 #: src/plugins/ocr/llm/llmocr.cpp:264
 #, qt-format
@@ -2258,6 +2161,9 @@ msgid ""
 "of its %2 token limit. Try a smaller region, or a model with a larger "
 "context."
 msgstr ""
+"Modelim beidzās marķieri, pirms tas kaut ko pārrakstīja: attēls izmantoja %1 "
+"no %2 marķieru limita. Mēģiniet mazāku apgabalu vai modeli ar lielāku "
+"kontekstu."
 
 #: src/plugins/ocr/llm/llmocr.cpp:269
 msgctxt "LlmOcr|"
@@ -2265,37 +2171,32 @@ msgid ""
 "The model ran out of tokens before transcribing anything. Try a smaller "
 "region, or a model with a larger context."
 msgstr ""
+"Modelim beidzās marķieri, pirms tas kaut ko pārrakstīja. Mēģiniet mazāku "
+"apgabalu vai modeli ar lielāku kontekstu."
 
 #: src/plugins/ocr/llm/llmocr.cpp:273 src/plugins/ocr/llm/llmocr.cpp:509
-#, fuzzy, qt-format
-#| msgctxt "Cli|"
-#| msgid "Error: %1"
+#, qt-format
 msgctxt "LlmOcr|"
 msgid "LLM OCR error: %1"
-msgstr "Kļūda: %1"
+msgstr "LLM OCR kļūda: %1"
 
 #: src/plugins/ocr/llm/llmocr.cpp:275
 msgctxt "LlmOcr|"
 msgid "The model returned no text for this image."
-msgstr ""
+msgstr "Modelis šim attēlam neatgrieza tekstu."
 
 #: src/plugins/ocr/llm/llmocr.cpp:488
 msgctxt "LlmOcr|"
 msgid "LLM OCR request timed out"
-msgstr ""
+msgstr "LLM OCR pieprasījumam iestājās noildze"
 
 #: src/plugins/ocr/tesseract/tesseractocr.cpp:146
-#, fuzzy, qt-format
-#| msgctxt "Ocr|"
-#| msgid "%1 is not a valid Tesseract parameter name."
+#, qt-format
 msgctxt "TesseractOcr|"
 msgid "%1 is not a valid Tesseract parameter name."
 msgstr "„%1“ nav derīgs „Tesseract“ parametra nosaukums."
 
 #: src/plugins/ocr/tesseract/tesseractplugin.cpp:23
-#, fuzzy
-#| msgctxt "SettingsDialog|"
-#| msgid "Languages"
 msgctxt "TesseractOcrPlugin|"
 msgid "Languages"
 msgstr "Valodas"
@@ -2303,23 +2204,17 @@ msgstr "Valodas"
 #: src/plugins/ocr/tesseract/tesseractplugin.cpp:28
 msgctxt "TesseractOcrPlugin|"
 msgid "Language data directory"
-msgstr ""
+msgstr "Valodu datu mape"
 
 #: src/plugins/ocr/tesseract/tesseractplugin.cpp:33
-#, fuzzy
-#| msgctxt "SettingsDialog|"
-#| msgid "Convert line breaks"
 msgctxt "TesseractOcrPlugin|"
 msgid "Convert line breaks"
 msgstr "Pārvērst rindiņu pārtraukumus"
 
 #: src/plugins/translation/localai/localaitranslationprovider.cpp:184
-#, fuzzy
-#| msgctxt "OnlineTranslator|"
-#| msgid "Selected translation language %1 is not supported for %2"
 msgctxt "LocalAiTranslationProvider|"
 msgid "Destination language is not supported"
-msgstr "Atlasītā tulkošanas valoda %1 netiek atbalstīta %2"
+msgstr "Galamērķa valoda netiek atbalstīta"
 
 #: src/plugins/translation/localai/localaitranslationprovider.cpp:435
 #, qt-format
@@ -2330,6 +2225,11 @@ msgid ""
 "reasoning instead of answering. Turn on \"Disable reasoning\" for this "
 "provider, translate less text at once, or pick a model with a larger context."
 msgstr ""
+"Modelim beidzās marķieri, pirms tas uzrakstīja tulkojumu: tulkojamais teksts "
+"izmantoja %1 no %2 marķieru limita, un atlikumu modelis iztērēja spriešanai, "
+"nevis atbildei. Šim pakalpojumu sniedzējam ieslēdziet „Atspējot spriešanu“, "
+"tulkojiet mazāk teksta vienlaikus vai izvēlieties modeli ar lielāku "
+"kontekstu."
 
 #: src/plugins/translation/localai/localaitranslationprovider.cpp:443
 msgctxt "LocalAiTranslationProvider|"
@@ -2338,6 +2238,10 @@ msgid ""
 "translation. Turn on \"Disable reasoning\" for this provider, translate less "
 "text at once, or pick a model with a larger context."
 msgstr ""
+"Modelis visu marķieru budžetu iztērēja spriešanai un tā arī neuzrakstīja "
+"tulkojumu. Šim pakalpojumu sniedzējam ieslēdziet „Atspējot spriešanu“, "
+"tulkojiet mazāk teksta vienlaikus vai izvēlieties modeli ar lielāku "
+"kontekstu."
 
 #: src/plugins/translation/localai/localaitranslationprovider.cpp:451
 #, qt-format
@@ -2347,6 +2251,9 @@ msgid ""
 "translate used %1 of its %2 token limit. Translate less text at once, or "
 "pick a model with a larger context."
 msgstr ""
+"Modelim beidzās marķieri, pirms tas uzrakstīja tulkojumu: tulkojamais teksts "
+"izmantoja %1 no %2 marķieru limita. Tulkojiet mazāk teksta vienlaikus vai "
+"izvēlieties modeli ar lielāku kontekstu."
 
 #: src/plugins/translation/localai/localaitranslationprovider.cpp:458
 msgctxt "LocalAiTranslationProvider|"
@@ -2354,156 +2261,123 @@ msgid ""
 "The model ran out of tokens before writing a translation. Translate less "
 "text at once, or pick a model with a larger context."
 msgstr ""
+"Modelim beidzās marķieri, pirms tas uzrakstīja tulkojumu. Tulkojiet mazāk "
+"teksta vienlaikus vai izvēlieties modeli ar lielāku kontekstu."
 
 #: src/plugins/translation/localai/localaitranslationprovider.cpp:464
 #: src/plugins/translation/localai/localaitranslationprovider.cpp:526
 #: src/plugins/translation/localai/localaitranslationprovider.cpp:527
-#, fuzzy, qt-format
-#| msgctxt "Cli|"
-#| msgid "Error: %1"
+#, qt-format
 msgctxt "LocalAiTranslationProvider|"
 msgid "LocalAI error: %1"
-msgstr "Kļūda: %1"
+msgstr "LocalAI kļūda: %1"
 
 #: src/plugins/translation/localai/localaitranslationprovider.cpp:467
 msgctxt "LocalAiTranslationProvider|"
 msgid "The model returned an empty response."
-msgstr ""
+msgstr "Modelis atgrieza tukšu atbildi."
 
 #: src/plugins/translation/localai/localaitranslationprovider.cpp:488
 msgctxt "LocalAiTranslationProvider|"
 msgid "LocalAI request timed out"
-msgstr ""
+msgstr "LocalAI pieprasījumam iestājās noildze"
 
 #: src/plugins/translation/localai/localaitranslationprovider.cpp:569
-#, fuzzy
-#| msgctxt "OnlineTranslator|"
-#| msgid "Language detection is not supported for %1"
 msgctxt "LocalAiTranslationProvider|"
 msgid "Language detection timed out"
-msgstr "„%1“ neatbalsta programmas noteikto valodu"
+msgstr "Valodas noteikšanai iestājās noildze"
 
 #: src/plugins/translation/localai/localaitranslationprovider.cpp:637
-#, fuzzy
-#| msgctxt "OnlineTranslator|"
-#| msgid "Operation aborted by user"
 msgctxt "LocalAiTranslationProvider|"
 msgid "Translation aborted by user"
-msgstr "Lietotājs ir atcēlis darbību"
+msgstr "Lietotājs atcēla tulkošanu"
 
 #: src/plugins/translation/mozhi/mozhiplugin.cpp:30
-#, fuzzy
-#| msgctxt "SettingsDialog|"
-#| msgid "Mozhi instance URL"
 msgctxt "MozhiTranslationPlugin|"
 msgid "Instance URL"
-msgstr "„Mozhi“ instances URL"
+msgstr "Instances URL"
 
 #: src/plugins/translation/mozhi/mozhiplugin.cpp:31
 msgctxt "MozhiTranslationPlugin|"
 msgid "The Mozhi instance to send translations through."
-msgstr ""
+msgstr "„Mozhi“ instance, caur kuru sūtīt tulkojumus."
 
 #: src/plugins/translation/mozhi/mozhiplugin.cpp:40
 msgctxt "MozhiTranslationPlugin|"
 msgid "Engine"
-msgstr ""
+msgstr "Dzinis"
 
 #: src/plugins/translation/mozhi/mozhiplugin.cpp:41
 msgctxt "MozhiTranslationPlugin|"
 msgid "Which upstream translator the instance should use."
-msgstr ""
+msgstr "Kuru augšteces tulkotāju instancei izmantot."
 
 #: src/plugins/translation/mozhi/mozhiplugin.cpp:46
-#, fuzzy
-#| msgctxt "MainWindow|"
-#| msgid "Crow Translate"
 msgctxt "MozhiTranslationPlugin|"
 msgid "LibreTranslate API key"
-msgstr "Crow Translate"
+msgstr "LibreTranslate API atslēga"
 
 #: src/plugins/translation/mozhi/mozhiplugin.cpp:51
-#, fuzzy
-#| msgctxt "MainWindow|"
-#| msgid "Crow Translate"
 msgctxt "MozhiTranslationPlugin|"
 msgid "Contact LibreTranslate directly"
-msgstr "Crow Translate"
+msgstr "Sazināties ar LibreTranslate tieši"
 
 #: src/plugins/translation/mozhi/mozhitranslationprovider.cpp:79
-#, fuzzy
-#| msgctxt "OnlineTranslator|"
-#| msgid "Operation aborted by user"
 msgctxt "MozhiTranslationProvider|"
 msgid "Translation aborted by user"
-msgstr "Lietotājs ir atcēlis darbību"
+msgstr "Lietotājs atcēla tulkošanu"
 
 #: src/plugins/translation/mozhi/mozhitranslationprovider.cpp:140
-#, fuzzy, qt-format
-#| msgctxt "OnlineTranslator|"
-#| msgid "Selected translation language %1 is not supported for %2"
+#, qt-format
 msgctxt "MozhiTranslationProvider|"
 msgid "Destination language '%1' is not supported"
-msgstr "Atlasītā tulkošanas valoda %1 netiek atbalstīta %2"
+msgstr "Galamērķa valoda „%1“ netiek atbalstīta"
 
 #: src/plugins/translation/mozhi/mozhitranslationprovider.cpp:148
-#, fuzzy, qt-format
-#| msgctxt "OnlineTranslator|"
-#| msgid "Selected source language %1 is not supported for %2"
+#, qt-format
 msgctxt "MozhiTranslationProvider|"
 msgid "Source language '%1' is not supported"
-msgstr "Atlasītā avota valoda %1 netiek atbalstīta %2"
+msgstr "Avota valoda „%1“ netiek atbalstīta"
 
 #: src/plugins/translation/mozhi/mozhitranslationprovider.cpp:213
-#, fuzzy, qt-format
-#| msgctxt "OnlineTranslator|"
-#| msgid "Instance error: %1"
+#, qt-format
 msgctxt "MozhiTranslationProvider|"
 msgid "Network error: %1"
-msgstr "Instances kļūda: %1"
+msgstr "Tīkla kļūda: %1"
 
 #: src/plugins/translation/mozhi/mozhitranslationprovider.cpp:217
-#, fuzzy, qt-format
-#| msgctxt "OnlineTranslator|"
-#| msgid "Instance error: %1"
+#, qt-format
 msgctxt "MozhiTranslationProvider|"
 msgid "Instance error: %1"
 msgstr "Instances kļūda: %1"
 
 #: src/plugins/translation/mozhi/mozhitranslationprovider.cpp:221
-#, fuzzy, qt-format
-#| msgctxt "OnlineTranslator|"
-#| msgid "Instance error: %1"
+#, qt-format
 msgctxt "MozhiTranslationProvider|"
 msgid "Parsing error: %1"
-msgstr "Instances kļūda: %1"
+msgstr "Parsēšanas kļūda: %1"
 
 #: src/plugins/translation/mozhi/mozhitranslationprovider.cpp:225
 #, qt-format
 msgctxt "MozhiTranslationProvider|"
 msgid "Unsupported TTS engine: %1"
-msgstr ""
+msgstr "Neatbalstīts TTS dzinis: %1"
 
 #: src/plugins/translation/mozhi/mozhitranslationprovider.cpp:229
-#, fuzzy, qt-format
-#| msgctxt "OnlineTranslator|"
-#| msgid "Instance error: %1"
+#, qt-format
 msgctxt "MozhiTranslationProvider|"
 msgid "Unknown error: %1"
-msgstr "Instances kļūda: %1"
+msgstr "Nezināma kļūda: %1"
 
 #: src/plugins/tts/mozhi/mozhittsplugin.cpp:27
-#, fuzzy
-#| msgctxt "SettingsDialog|"
-#| msgid "Mozhi instance URL"
 msgctxt "MozhiTtsPlugin|"
 msgid "Instance URL"
-msgstr "„Mozhi“ instances URL"
+msgstr "Instances URL"
 
 #: src/plugins/tts/mozhi/mozhittsplugin.cpp:32
 msgctxt "MozhiTtsPlugin|"
 msgid "Engine"
-msgstr ""
+msgstr "Dzinis"
 
 #: src/plugins/tts/mozhi/mozhittsprovider.cpp:48
 msgctxt "MozhiTTSProvider|"
@@ -2541,17 +2415,14 @@ msgid "Mozhi instance error: %1 (HTTP 4XX Client Error)"
 msgstr "„Mozhi“ instances kļūda: %1 (HTTP 4XX klienta kļūda)"
 
 #: src/plugins/tts/piper/piperttsplugin.cpp:19
-#, fuzzy
-#| msgctxt "SettingsDialog|"
-#| msgid "Piper voices path:"
 msgctxt "PiperTtsPlugin|"
 msgid "Piper voices path"
-msgstr "Ceļš uz „Piper“ balsīm:"
+msgstr "Ceļš uz „Piper“ balsīm"
 
 #: src/plugins/tts/piper/piperttsplugin.cpp:20
 msgctxt "PiperTtsPlugin|"
 msgid "Searched before the standard locations for Piper voice models."
-msgstr ""
+msgstr "Šeit „Piper“ balss modeļus meklē pirms standarta atrašanās vietām."
 
 #: src/plugins/tts/piper/piperttsprovider.cpp:139
 msgctxt "PiperTTSProvider|"
@@ -2583,7 +2454,7 @@ msgstr "ONNX izpildlaika inicializēšanas kļūda: %1"
 #: src/plugins/tts/piper/piperttsprovider.cpp:341
 msgctxt "PiperTTSProvider|"
 msgid "Could not disable neural TTS telemetry"
-msgstr ""
+msgstr "Nevarēja izslēgt neironu TTS telemetriju"
 
 #: src/plugins/tts/piper/piperttsprovider.cpp:342
 msgctxt "PiperTTSProvider|"
@@ -2591,6 +2462,8 @@ msgid ""
 "Crow Translate could not switch off ONNX Runtime's telemetry, so this copy "
 "of it may report usage data to Microsoft."
 msgstr ""
+"„Crow Translate“ nevarēja izslēgt „ONNX Runtime“ telemetriju, tāpēc šī tā "
+"kopija var sūtīt lietojuma datus „Microsoft“."
 
 #: src/plugins/tts/piper/piperttsprovider.cpp:343
 #, qt-format
@@ -2602,6 +2475,11 @@ msgid ""
 "in. Builds from source - including the one Crow Translate links statically - "
 "have none, and it is inactive on other platforms."
 msgstr ""
+"Iemesls: %1\n"
+"\n"
+"Telemetrija ir iekompilēta tikai pašas „Microsoft“ veidotajās „ONNX Runtime“ "
+"Windows versijās. No pirmkoda būvētajās versijās — arī tajā, kuru „Crow "
+"Translate“ piesaista statiski, — tās nav, un citās platformās tā nav aktīva."
 
 #: src/plugins/tts/piper/piperttsprovider.cpp:1092
 msgctxt "PiperTTSProvider|"
@@ -2630,13 +2508,13 @@ msgid ""
 "cannot be used in commercial settings. Please check the license of each "
 "model before commercial use.</p>"
 msgstr ""
-"H3„Piper“ balss modeļi nav atrasti</h3><p>Standarta atrašanās vietās „Piper“ "
-"teksta izrunāšanas (TTS) modeļi nav atrasti.</p><p><b>Lai izmantotu „Piper“ "
-"TTS:</b></p><ol><li>Lejupielādējiet balss modeļus no <a href='https://"
-"huggingface.co/rhasspy/piper-voices'>HuggingFace Piper Voices</a></"
-"li><li>Atspiediet modeļus mapē</li><li>Norādiet šo mapi „Iestatījumi“ → TTS "
-"→ „Piper“ balss ceļš</li></ol><p><b>⚠️ Licences brīdinājums:</b> dažiem "
-"modeļiem var būt nebrīvas licences un tos nevar izmantot komerciāliem "
+"<h3>„Piper“ balss modeļi nav atrasti</h3><p>Standarta atrašanās vietās "
+"„Piper“ teksta izrunāšanas (TTS) modeļi nav atrasti.</p><p><b>Lai izmantotu "
+"„Piper“ TTS:</b></p><ol><li>Lejupielādējiet balss modeļus no <a "
+"href='https://huggingface.co/rhasspy/piper-voices'>HuggingFace Piper Voices</"
+"a></li><li>Izpakojiet modeļus mapē</li><li>Norādiet šo mapi: Iestatījumi → "
+"TTS → Ceļš uz „Piper“ balsīm</li></ol><p><b>⚠️ Licences brīdinājums:</b> "
+"dažiem modeļiem var būt nebrīvas licences un tos nevar izmantot komerciāliem "
 "nolūkiem. Pirms to lietojat komerciāli, pārbaudiet katra modeļa licenci.</p>"
 
 #: src/plugins/tts/piper/piperttsprovider.cpp:1467
@@ -2650,6 +2528,8 @@ msgid ""
 "No Piper TTS voice models were found. Set the path in Settings -> TTS -> "
 "Piper Voices Path."
 msgstr ""
+"Netika atrasts neviens „Piper“ TTS balss modelis. Norādiet ceļu: Iestatījumi "
+"-> TTS -> Ceļš uz „Piper“ balsīm."
 
 #: src/plugins/tts/qt/qtttsprovider.cpp:325
 #, qt-format
@@ -2673,8 +2553,8 @@ msgstr ""
 "<b>Valodas opcijas</b></li><li><b>Izruna</b> sadaļā, klikšķiniet uz izrunas "
 "pakas <b>lejupielādes</b> pogas</li></ol><p><b>⚠️ Licences brīdinājums:</b> "
 "„Crow Translate“ šobrīd atbalsta tikai „Windows“ TTS „Pamata balss modeļus“. "
-"„Diktora balsīm“ ir licences ierobežojumi, kas nav saderīgi ar šo programmu."
-"</p>"
+"„Diktora balsīm“ ir licences ierobežojumi, kas nav saderīgi ar šo lietotni.</"
+"p>"
 
 #: src/plugins/tts/qt/qtttsprovider.cpp:341
 msgctxt "QtTTSProvider|"
@@ -2682,17 +2562,15 @@ msgid "Windows TTS Voice Installation"
 msgstr "„Windows“ TTS balss instalācija"
 
 #: src/plugins/tts/qt/qtttsprovider.cpp:342
-#, fuzzy, qt-format
-#| msgctxt "QtTTSProvider|"
-#| msgid "Windows TTS Voice Installation"
+#, qt-format
 msgctxt "QtTTSProvider|"
 msgid "No Windows TTS voice is installed for %1."
-msgstr "„Windows“ TTS balss instalācija"
+msgstr "Valodai %1 nav instalēta neviena „Windows“ TTS balss."
 
 #: src/popupwindow.cpp:45
 msgctxt "PopupWindow|"
 msgid "Drag to resize"
-msgstr ""
+msgstr "Velciet, lai mainītu izmēru"
 
 #: src/popupwindow.ui:32 src/popupwindow.ui:35
 msgctxt "PopupWindow|"
@@ -2700,9 +2578,6 @@ msgid "Swap languages"
 msgstr "Mainīt vietām valodas"
 
 #: src/popupwindow.ui:69 src/popupwindow.ui:72
-#, fuzzy
-#| msgctxt "MainWindow|"
-#| msgid "Translate"
 msgctxt "PopupWindow|"
 msgid "Translate"
 msgstr "Tulkot"
@@ -2710,12 +2585,12 @@ msgstr "Tulkot"
 #: src/popupwindow.ui:86 src/popupwindow.ui:89
 msgctxt "PopupWindow|"
 msgid "Start/pause saying the source text aloud"
-msgstr ""
+msgstr "Sākt/pauzēt avota teksta izrunāšanu"
 
 #: src/popupwindow.ui:134 src/popupwindow.ui:137
 msgctxt "PopupWindow|"
 msgid "Stop saying the source text aloud"
-msgstr ""
+msgstr "Apturēt avota teksta izrunāšanu"
 
 #: src/popupwindow.ui:144 src/popupwindow.ui:147
 msgctxt "PopupWindow|"
@@ -2725,12 +2600,12 @@ msgstr "Kopēt avota tekstu starpliktuvē"
 #: src/popupwindow.ui:174 src/popupwindow.ui:177
 msgctxt "PopupWindow|"
 msgid "Start/pause saying the translated text aloud"
-msgstr ""
+msgstr "Sākt/pauzēt tulkotā teksta izrunāšanu"
 
 #: src/popupwindow.ui:222 src/popupwindow.ui:225
 msgctxt "PopupWindow|"
 msgid "Stop saying the translated text aloud"
-msgstr ""
+msgstr "Apturēt tulkotā teksta izrunāšanu"
 
 #: src/popupwindow.ui:232 src/popupwindow.ui:235
 msgctxt "PopupWindow|"
@@ -2783,12 +2658,9 @@ msgid "Unable to remove %1 from %2"
 msgstr "Neizdodas noņemt „%1“ no „%2“"
 
 #: src/settings/pluginoptionswidget.cpp:87
-#, fuzzy
-#| msgctxt "SettingsDialog|"
-#| msgid "Select icon"
 msgctxt "PluginOptionsWidget|"
 msgid "Select a directory"
-msgstr "Izvēlēties ikonu"
+msgstr "Izvēlieties mapi"
 
 #: src/settings/settingsdialog.cpp:83
 msgctxt "SettingsDialog|"
@@ -2829,90 +2701,79 @@ msgstr "Vai vēlaties atmest nederīgos parametrus?"
 #: src/settings/settingsdialog.cpp:364 src/settings/settingsdialog.cpp:538
 msgctxt "SettingsDialog|"
 msgid "URL:"
-msgstr ""
+msgstr "URL:"
 
 #: src/settings/settingsdialog.cpp:368 src/settings/settingsdialog.cpp:542
 msgctxt "SettingsDialog|"
 msgid "Key:"
-msgstr ""
+msgstr "Atslēga:"
 
 #: src/settings/settingsdialog.cpp:372 src/settings/settingsdialog.cpp:547
 msgctxt "SettingsDialog|"
 msgid "optional, e.g. for a cloud endpoint"
-msgstr ""
+msgstr "neobligāta, piemēram, mākoņa galapunktam"
 
 #: src/settings/settingsdialog.cpp:373 src/settings/settingsdialog.cpp:548
 msgctxt "SettingsDialog|"
 msgid "Refresh models"
-msgstr ""
+msgstr "Atsvaidzināt modeļus"
 
 #: src/settings/settingsdialog.cpp:391
-#, fuzzy
-#| msgctxt "SettingsDialog|"
-#| msgid "Translation mode:"
 msgctxt "SettingsDialog|"
 msgid "Translation model:"
-msgstr "Tulkošanas režīms:"
+msgstr "Tulkošanas modelis:"
 
 #: src/settings/settingsdialog.cpp:399 src/settings/settingsdialog.cpp:521
-#, fuzzy
-#| msgctxt "SettingsDialog|"
-#| msgid "Show timeout:"
 msgctxt "SettingsDialog|"
 msgid "Timeout:"
-msgstr "Rādīt noildzi:"
+msgstr "Noildze:"
 
 #: src/settings/settingsdialog.cpp:403 src/settings/settingsdialog.cpp:526
-#, fuzzy
-#| msgctxt "SettingsDialog|"
-#| msgid " ms"
 msgctxt "SettingsDialog|"
 msgid " s"
-msgstr " ms"
+msgstr " s"
 
 #: src/settings/settingsdialog.cpp:404
 msgctxt "SettingsDialog|"
 msgid "Maximum time to wait for a translation or detection response."
-msgstr ""
+msgstr "Maksimālais laiks, cik gaidīt tulkošanas vai noteikšanas atbildi."
 
 #: src/settings/settingsdialog.cpp:409
 msgctxt "SettingsDialog|"
 msgid "Disable reasoning"
-msgstr ""
+msgstr "Atspējot spriešanu"
 
 #: src/settings/settingsdialog.cpp:416
 #, qt-format
 msgctxt "SettingsDialog|"
 msgid "Placeholders: %1"
-msgstr ""
+msgstr "Vietturi: %1"
 
 #: src/settings/settingsdialog.cpp:419
 msgctxt "SettingsDialog|"
 msgid "Reset Text prompt"
-msgstr ""
+msgstr "Atiestatīt teksta uzvedni"
 
 #: src/settings/settingsdialog.cpp:481
 msgctxt "SettingsDialog|"
 msgid "OCR engine:"
-msgstr ""
+msgstr "OCR dzinis:"
 
 #: src/settings/settingsdialog.cpp:489
 msgctxt "SettingsDialog|"
 msgid "Tesseract"
-msgstr ""
+msgstr "Tesseract"
 
 #: src/settings/settingsdialog.cpp:490
-#, fuzzy
-#| msgctxt "SettingsDialog|"
-#| msgid "Translation mode:"
 msgctxt "SettingsDialog|"
 msgid "Vision model (LLM)"
-msgstr "Tulkošanas režīms:"
+msgstr "Redzes modelis (LLM)"
 
 #: src/settings/settingsdialog.cpp:500
 msgctxt "SettingsDialog|"
 msgid "Tesseract runs locally. Configure languages and parameters below."
 msgstr ""
+"„Tesseract“ darbojas lokāli. Valodas un parametrus konfigurējiet zemāk."
 
 #: src/settings/settingsdialog.cpp:511 src/settings/settingsdialog.ui:818
 msgctxt "SettingsDialog|"
@@ -2922,32 +2783,34 @@ msgstr "Pakalpojuma sniedzējs:"
 #: src/settings/settingsdialog.cpp:527
 msgctxt "SettingsDialog|"
 msgid "Maximum time to wait for a transcription response."
-msgstr ""
+msgstr "Maksimālais laiks, cik gaidīt pārrakstīšanas atbildi."
 
 #: src/settings/settingsdialog.cpp:558
 msgctxt "SettingsDialog|"
 msgid "Model:"
-msgstr ""
+msgstr "Modelis:"
 
 #: src/settings/settingsdialog.cpp:572
 msgctxt "SettingsDialog|"
 msgid "Reset OCR prompt"
-msgstr ""
+msgstr "Atiestatīt OCR uzvedni"
 
 #: src/settings/settingsdialog.cpp:640
 msgctxt "SettingsDialog|"
 msgid "— Server reports image support —"
-msgstr ""
+msgstr "— Serveris ziņo par attēlu atbalstu —"
 
 #: src/settings/settingsdialog.cpp:644
 msgctxt "SettingsDialog|"
 msgid "— Image support not reported —"
-msgstr ""
+msgstr "— Attēlu atbalsts nav paziņots —"
 
 #: src/settings/settingsdialog.cpp:657
 msgctxt "SettingsDialog|"
 msgid "No models loaded yet — press \"Refresh models\", or type a model name."
 msgstr ""
+"Modeļi vēl nav ielādēti — nospiediet „Atsvaidzināt modeļus“ vai ievadiet "
+"modeļa nosaukumu."
 
 #: src/settings/settingsdialog.cpp:659
 msgctxt "SettingsDialog|"
@@ -2955,6 +2818,8 @@ msgid ""
 "This endpoint does not report model capabilities, so image support cannot be "
 "verified here. Pick a model you know accepts images."
 msgstr ""
+"Šis galapunkts neziņo modeļu iespējas, tāpēc attēlu atbalstu šeit nevar "
+"pārbaudīt. Izvēlieties modeli, par kuru zināt, ka tas pieņem attēlus."
 
 #: src/settings/settingsdialog.cpp:662
 msgctxt "SettingsDialog|"
@@ -2962,33 +2827,33 @@ msgid ""
 "The server reported no image-capable models. A model listed here may still "
 "work, but recognition will fail if it cannot accept images."
 msgstr ""
+"Serveris neziņoja par nevienu modeli, kas spēj apstrādāt attēlus. Šeit "
+"uzskaitītais modelis tomēr var darboties, bet atpazīšana neizdosies, ja tas "
+"nepieņem attēlus."
 
 #: src/settings/settingsdialog.cpp:665
 #, qt-format
 msgctxt "SettingsDialog|"
 msgid "%n model(s) reported as image-capable."
 msgid_plural "%n model(s) reported as image-capable."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "%n modelim ir paziņots attēlu atbalsts."
+msgstr[1] "%n modeļiem ir paziņots attēlu atbalsts."
+msgstr[2] "%n modeļiem ir paziņots attēlu atbalsts."
 
 #: src/settings/settingsdialog.cpp:723
-#, fuzzy
-#| msgctxt "SettingsDialog|"
-#| msgid "Translation mode:"
 msgctxt "SettingsDialog|"
 msgid "Vision model"
-msgstr "Tulkošanas režīms:"
+msgstr "Redzes modelis"
 
 #: src/settings/settingsdialog.cpp:723
 msgctxt "SettingsDialog|"
 msgid "Enter the endpoint URL first."
-msgstr ""
+msgstr "Vispirms ievadiet galapunkta URL."
 
 #: src/settings/settingsdialog.cpp:733 src/settings/settingsdialog.cpp:953
 msgctxt "SettingsDialog|"
 msgid "No models found."
-msgstr ""
+msgstr "Modeļi nav atrasti."
 
 #: src/settings/settingsdialog.cpp:746 src/settings/settingsdialog.cpp:940
 #, qt-format
@@ -2997,6 +2862,8 @@ msgid ""
 "Could not reach %1 at %2:\n"
 "%3"
 msgstr ""
+"Nevarēja sasniegt %1 adresē %2:\n"
+"%3"
 
 #: src/settings/settingsdialog.cpp:1024 src/settings/settingsdialog.ui:614
 msgctxt "SettingsDialog|"
@@ -3044,12 +2911,9 @@ msgid "Text-To-Speech"
 msgstr "Teksta izrunāšana"
 
 #: src/settings/settingsdialog.ui:81
-#, fuzzy
-#| msgctxt "MainWindow|"
-#| msgid "Crow Translate"
 msgctxt "SettingsDialog|"
 msgid "Mozhi / LibreTranslate"
-msgstr "Crow Translate"
+msgstr "Mozhi / LibreTranslate"
 
 #: src/settings/settingsdialog.ui:105
 msgctxt "SettingsDialog|"
@@ -3122,8 +2986,8 @@ msgid ""
 "application is minimized, the main window will always be used.</p></body></"
 "html>"
 msgstr ""
-"<html><head/><body><p>Logs atlasītā teksta tulkošanai. Ja lietojumprogramma "
-"ir minimizēta, vienmēr tiks lietots galvenais logs.</p></body></html>"
+"<html><head/><body><p>Logs atlasītā teksta tulkošanai. Ja lietotne ir "
+"minimizēta, vienmēr tiks lietots galvenais logs.</p></body></html>"
 
 #: src/settings/settingsdialog.ui:218 src/settings/settingsdialog.ui:367
 msgctxt "SettingsDialog|"
@@ -3176,7 +3040,7 @@ msgid ""
 "<html><head/><body><p>Start application minimized to the system tray</p></"
 "body></html>"
 msgstr ""
-"<html><head/><body><p>Sākt programmu minimizētu sistēmas ikonu joslā</p></"
+"<html><head/><body><p>Sākt lietotni minimizētu sistēmas ikonu joslā</p></"
 "body></html>"
 
 #: src/settings/settingsdialog.ui:281
@@ -3189,8 +3053,8 @@ msgctxt "SettingsDialog|"
 msgid ""
 "<html><head/><body><p>Run the application at system startup</p></body></html>"
 msgstr ""
-"<html><head/><body><p>Palaist programmu ierīces ieslēgšanas laikā</p></"
-"body></html>"
+"<html><head/><body><p>Palaist lietotni ierīces ieslēgšanas laikā</p></body></"
+"html>"
 
 #: src/settings/settingsdialog.ui:291
 msgctxt "SettingsDialog|"
@@ -3248,13 +3112,12 @@ msgstr ""
 #: src/settings/settingsdialog.ui:400
 msgctxt "SettingsDialog|"
 msgid "<html><head/><body><p>Pop-up window opacity</p></body></html>"
-msgstr ""
-"<html><head/><body><p>Uznirstošā loga necaurredzamība</p></body></html>"
+msgstr "<html><head/><body><p>Uznirstošā loga necaurspīdība</p></body></html>"
 
 #: src/settings/settingsdialog.ui:427
 msgctxt "SettingsDialog|"
 msgid "Opacity:"
-msgstr "Necaurredzamība:"
+msgstr "Necaurspīdība:"
 
 #: src/settings/settingsdialog.ui:434
 msgctxt "SettingsDialog|"
@@ -3358,26 +3221,21 @@ msgstr "<html><head/><body><p>Atlasīt ikonu</p></body></html>"
 #: src/settings/settingsdialog.ui:635
 msgctxt "SettingsDialog|"
 msgid "Status bar"
-msgstr ""
+msgstr "Statusa josla"
 
 #: src/settings/settingsdialog.ui:641
-#, fuzzy
-#| msgctxt "SettingsDialog|"
-#| msgid ""
-#| "<html><head/><body><p>Start application minimized to the system tray</p></"
-#| "body></html>"
 msgctxt "SettingsDialog|"
 msgid ""
 "<html><head/<body><p>Show what the application is currently doing at the "
 "bottom of the main and pop-up windows</p></body></html>"
 msgstr ""
-"<html><head/><body><p>Sākt programmu minimizētu sistēmas ikonu joslā</p></"
-"body></html>"
+"<html><head/<body><p>Galvenā un uznirstošā loga apakšā rādīt, ko lietotne "
+"pašlaik dara</p></body></html>"
 
 #: src/settings/settingsdialog.ui:644
 msgctxt "SettingsDialog|"
 msgid "Show status bar"
-msgstr ""
+msgstr "Rādīt statusa joslu"
 
 #: src/settings/settingsdialog.ui:680
 msgctxt "SettingsDialog|"
@@ -3454,12 +3312,9 @@ msgid "Force translation language detection"
 msgstr "Piespiedu tulkošanas valodas noteikšana"
 
 #: src/settings/settingsdialog.ui:767
-#, fuzzy
-#| msgctxt "SettingsDialog|"
-#| msgid "Translation provider:"
 msgctxt "SettingsDialog|"
 msgid "Detection provider:"
-msgstr "Tulkošanas pakalpojuma sniedzējs:"
+msgstr "Noteikšanas pakalpojumu sniedzējs:"
 
 #: src/settings/settingsdialog.ui:774 src/settings/settingsdialog.ui:791
 msgctxt "SettingsDialog|"
@@ -3467,14 +3322,14 @@ msgid ""
 "Provider and model used to detect the source language when it is set to "
 "Auto. If no detection model is selected, the model that translates is asked."
 msgstr ""
+"Pakalpojumu sniedzējs un modelis, ko izmanto avota valodas noteikšanai, ja "
+"tā ir iestatīta uz „Automātiski“. Ja noteikšanas modelis nav izvēlēts, tiek "
+"vaicāts tulkošanas modelis."
 
 #: src/settings/settingsdialog.ui:781
-#, fuzzy
-#| msgctxt "SnippingArea|"
-#| msgid "DPI Detection Error"
 msgctxt "SettingsDialog|"
 msgid "Detection model:"
-msgstr "DPI noteikšanas kļūda"
+msgstr "Noteikšanas modelis:"
 
 #: src/settings/settingsdialog.ui:812
 msgctxt "SettingsDialog|"
@@ -3557,14 +3412,16 @@ msgid ""
 "use your own LibreTranslate server instead, enter its URL here, enable the "
 "direct LibreTranslate API and add the API key if the server requires one."
 msgstr ""
+"„Mozhi“ ir privātumu aizsargājoša saskarne, kas darbojas kā starpnieks uz "
+"Google, Yandex, Bing, DeepL, LibreTranslate un citiem dziņiem; dzini "
+"izvēlieties galvenajā logā. Lai tā vietā izmantotu savu LibreTranslate "
+"serveri, ievadiet šeit tā URL, ieslēdziet tiešo LibreTranslate API un, ja "
+"serveris to prasa, pievienojiet API atslēgu."
 
 #: src/settings/settingsdialog.ui:931
-#, fuzzy
-#| msgctxt "SettingsDialog|"
-#| msgid "Mozhi instance URL"
 msgctxt "SettingsDialog|"
 msgid "Instance URL:"
-msgstr "„Mozhi“ instances URL"
+msgstr "Instances URL:"
 
 #: src/settings/settingsdialog.ui:944
 msgctxt "SettingsDialog|"
@@ -3572,6 +3429,8 @@ msgid ""
 "A Mozhi instance, or the URL of a LibreTranslate server when the direct "
 "LibreTranslate API is enabled"
 msgstr ""
+"„Mozhi“ instance vai LibreTranslate servera URL, ja ir ieslēgts tiešais "
+"LibreTranslate API"
 
 #: src/settings/settingsdialog.ui:957
 msgctxt "SettingsDialog|"
@@ -3581,7 +3440,7 @@ msgstr "Automātiski izvēlieties ātrāko instanci, ņemot vērā „ping“ da
 #: src/settings/settingsdialog.ui:960
 msgctxt "SettingsDialog|"
 msgid "Detect fastest"
-msgstr "Ātrākā noteikšana"
+msgstr "Noteikt ātrāko"
 
 #: src/settings/settingsdialog.ui:981
 msgctxt "SettingsDialog|"
@@ -3589,11 +3448,13 @@ msgid ""
 "Optional. Required by self-hosted LibreTranslate instances and "
 "libretranslate.com; the Mozhi front-end ignores it."
 msgstr ""
+"Neobligāta. Nepieciešama pašmitinātām LibreTranslate instancēm un "
+"libretranslate.com; „Mozhi“ saskarne to ignorē."
 
 #: src/settings/settingsdialog.ui:991
 msgctxt "SettingsDialog|"
 msgid "Use direct LibreTranslate API"
-msgstr ""
+msgstr "Izmantot tiešo LibreTranslate API"
 
 #: src/settings/settingsdialog.ui:994
 msgctxt "SettingsDialog|"
@@ -3601,6 +3462,9 @@ msgid ""
 "Talk the direct LibreTranslate REST API to the instance URL instead of the "
 "Mozhi-compatible API; use this for self-hosted LibreTranslate servers."
 msgstr ""
+"Sazināties ar instances URL, izmantojot tiešo LibreTranslate REST API, nevis "
+"ar „Mozhi“ saderīgo API; izmantojiet to pašmitinātiem LibreTranslate "
+"serveriem."
 
 #: src/settings/settingsdialog.ui:1029
 msgctxt "SettingsDialog|"
@@ -3608,6 +3472,8 @@ msgid ""
 "Local OpenAI-compatible servers. Set URL, translation model and prompt for "
 "each. Language detection is configured on the Translation page."
 msgstr ""
+"Lokāli ar OpenAI saderīgi serveri. Katram iestatiet URL, tulkošanas modeli "
+"un uzvedni. Valodas noteikšana tiek konfigurēta lappusē „Tulkošana“."
 
 #: src/settings/settingsdialog.ui:1052
 msgctxt "SettingsDialog|"
@@ -3655,7 +3521,7 @@ msgstr ""
 #: src/settings/settingsdialog.ui:1098
 msgctxt "SettingsDialog|"
 msgid "Directory with trained models"
-msgstr "Katalogs ar apmācītiem modeļiem"
+msgstr "Mape ar apmācītiem modeļiem"
 
 #: src/settings/settingsdialog.ui:1114
 msgctxt "SettingsDialog|"
@@ -3674,12 +3540,12 @@ msgstr "Pārvērst rindiņu pārtraukumus"
 #: src/settings/settingsdialog.ui:1141
 msgctxt "SettingsDialog|"
 msgid "Add parameter"
-msgstr ""
+msgstr "Pievienot parametru"
 
 #: src/settings/settingsdialog.ui:1151
 msgctxt "SettingsDialog|"
 msgid "Remove parameter"
-msgstr ""
+msgstr "Noņemt parametru"
 
 #: src/settings/settingsdialog.ui:1187
 msgctxt "SettingsDialog|"
@@ -3776,7 +3642,7 @@ msgid ""
 "<html><head/><body><p>Apply a slight fog to the unselected part</p></body></"
 "html>"
 msgstr ""
-"<html><head/><body><p>Neatlasītajai daļai uzklājiet vieglu miglu</p></body></"
+"<html><head/><body><p>Neatlasītajai daļai uzklāt vieglu miglu</p></body></"
 "html>"
 
 #: src/settings/settingsdialog.ui:1284
@@ -3966,7 +3832,7 @@ msgstr "Licence:"
 #: src/settings/settingsdialog.ui:1676
 msgctxt "SettingsDialog|"
 msgid "Source code:"
-msgstr "Avota kods:"
+msgstr "Pirmkods:"
 
 #: src/settings/settingsdialog.ui:1696
 msgctxt "SettingsDialog|"
@@ -4002,7 +3868,7 @@ msgstr "Pārtraukt teksta izrunāšanu"
 #: src/settings/shortcutsmodel/shortcutsmodel.cpp:73
 msgctxt "ShortcutsModel|"
 msgid "Speak / pause text speaking"
-msgstr "Runāt/pārtraukt teksta izrunāšanu"
+msgstr "Izrunāt / pauzēt teksta izrunāšanu"
 
 #: src/settings/shortcutsmodel/shortcutsmodel.cpp:38
 msgctxt "ShortcutsModel|"
@@ -4072,7 +3938,7 @@ msgstr "Tulkojums"
 #: src/settings/shortcutsmodel/shortcutsmodel.cpp:79
 msgctxt "ShortcutsModel|"
 msgid "Speak / pause speaking"
-msgstr "Izrunāt / pārtraukt izrunāšanu"
+msgstr "Izrunāt / pauzēt izrunāšanu"
 
 #: src/settings/shortcutsmodel/shortcutsmodel.cpp:82
 msgctxt "ShortcutsModel|"
@@ -4103,33 +3969,27 @@ msgstr "Vērtība"
 #: src/statusstrip.cpp:128 src/statusstrip.cpp:143 src/statusstrip.cpp:144
 msgctxt "StatusStrip|"
 msgid "Ready"
-msgstr ""
+msgstr "Gatavs"
 
 #: src/translator/atranslationprovider.cpp:20
-#, fuzzy
-#| msgctxt "SettingsDialog|"
-#| msgid "Force source language detection"
 msgctxt "ATranslationProvider|"
 msgid "Unsupported source language."
-msgstr "Piespiedu avota valodas noteikšana"
+msgstr "Neatbalstīta avota valoda."
 
 #: src/translator/atranslationprovider.cpp:22
 msgctxt "ATranslationProvider|"
 msgid "Unsupported destination language."
-msgstr ""
+msgstr "Neatbalstīta galamērķa valoda."
 
 #: src/translator/atranslationprovider.cpp:24
-#, fuzzy
-#| msgctxt "SettingsDialog|"
-#| msgid "Enable translation options"
 msgctxt "ATranslationProvider|"
 msgid "User aborted translation in progress"
-msgstr "Ieslēgt tulkošanas opcijas"
+msgstr "Lietotājs pārtrauca notiekošo tulkošanu"
 
 #: src/translator/atranslationprovider.cpp:28
 msgctxt "ATranslationProvider|"
 msgid "Unknown error"
-msgstr ""
+msgstr "Nezināma kļūda"
 
 #: src/trayicon.cpp:26 src/trayicon.cpp:65
 msgctxt "TrayIcon|"
@@ -4149,7 +4009,7 @@ msgstr "Iziet"
 #: src/trayicon.cpp:30 src/trayicon.cpp:67
 msgctxt "TrayIcon|"
 msgid "Report Bug…"
-msgstr ""
+msgstr "Ziņot par kļūdu…"
 
 #: src/trayicon.cpp:73
 msgctxt "TrayIcon|"
@@ -4165,10 +4025,6 @@ msgstr "Tulkošanas rezultāts"
 #~ "iestatījumos vai mēģiniet interaktīvo režīmu."
 
 #, fuzzy
-#~| msgctxt "Cli|"
-#~| msgid ""
-#~| "Specify TTS provider ('none', 'mozhi', 'qt', or 'piper'). Provider from "
-#~| "app settings will be used by default."
 #~ msgctxt "Cli|"
 #~ msgid ""
 #~ "Specify TTS provider ('none', 'mozhi', 'qt' or 'piper'). Provider from "
@@ -4273,15 +4129,11 @@ msgstr "Tulkošanas rezultāts"
 #~ msgstr "OCR valodas nav ielādētas"
 
 #, fuzzy
-#~| msgctxt "SettingsDialog|"
-#~| msgid "Version:"
 #~ msgctxt "SettingsDialog|"
 #~ msgid "Vision"
 #~ msgstr "Versija:"
 
 #, fuzzy
-#~| msgctxt "SettingsDialog|"
-#~| msgid "Show timeout:"
 #~ msgctxt "SettingsDialog|"
 #~ msgid "Show both"
 #~ msgstr "Rādīt noildzi:"
@@ -4295,8 +4147,6 @@ msgstr "Tulkošanas rezultāts"
 #~ msgstr "..."
 
 #, fuzzy
-#~| msgctxt "SettingsDialog|"
-#~| msgid "Main window"
 #~ msgctxt "MainWindow|"
 #~ msgid "MainWindow"
 #~ msgstr "Galvenais logs"
@@ -4627,13 +4477,6 @@ msgstr "Tulkošanas rezultāts"
 #~ msgstr "Lejupielādēt"
 
 #, fuzzy
-#~| msgctxt "UpdaterDialog|"
-#~| msgid ""
-#~| "<html><head/><body><p>A new version of Crow Translate is available! "
-#~| "Updates add functionality and improve the stability of the application. "
-#~| "Most often.<br/>You can also download the release manually from this <a "
-#~| "href=\"https://github.com/crow-translate/crow-translate/releases\">link</"
-#~| "a>.</p></body></html>"
 #~ msgctxt "UpdaterDialog|"
 #~ msgid ""
 #~ "<html><head/><body><p>A new version of Crow Translate is available! "
